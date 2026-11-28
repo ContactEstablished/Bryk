@@ -21,4 +21,13 @@ public interface IZoneService
 
     /// <summary>Clears the saved overrides for one sport, reverting it to computed zones.</summary>
     Task ResetOverridesAsync(Sport sport, CancellationToken ct = default);
+
+    /// <summary>Thresholds, every zone set (as fractions of threshold) and the unit system, for the Zones page.</summary>
+    Task<ZoneSettingsResponse> GetSettingsAsync(CancellationToken ct = default);
+
+    /// <summary>Saves thresholds and boundaries for one sport's zone sets and returns that sport's settings.</summary>
+    Task<SportZoneSettingsDto> SaveSportSettingsAsync(Sport sport, SportZoneSettingsRequest request, CancellationToken ct = default);
+
+    /// <summary>Sets the athlete's display unit system (metric / imperial).</summary>
+    Task SetUnitSystemAsync(UnitSystem unitSystem, CancellationToken ct = default);
 }

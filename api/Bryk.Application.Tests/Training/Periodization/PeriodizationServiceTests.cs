@@ -366,5 +366,8 @@ public class PeriodizationServiceTests
         public Task<ZonesResponse> GetZonesAsync(CancellationToken ct = default) => Task.FromResult(new ZonesResponse());
         public Task<SportZonesResponse> SetOverridesAsync(Sport sport, ZoneOverrideRequest request, CancellationToken ct = default) => throw new NotImplementedException();
         public Task ResetOverridesAsync(Sport sport, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<ZoneSettingsResponse> GetSettingsAsync(CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<SportZoneSettingsDto> SaveSportSettingsAsync(Sport sport, SportZoneSettingsRequest request, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task SetUnitSystemAsync(UnitSystem unitSystem, CancellationToken ct = default) => throw new NotImplementedException();
     }
 }

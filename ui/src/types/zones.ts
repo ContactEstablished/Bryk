@@ -29,3 +29,53 @@ export interface ZoneBoundDto {
 export interface ZoneOverrideRequest {
   zones: ZoneBoundDto[]
 }
+
+// ---- Zones page (thresholds + every zone set). Boundaries are fractions of the set's threshold, and
+// pace fractions are speed (threshold pace / pace), so every set reads low → high effort.
+export type UnitSystem = 'Metric' | 'Imperial'
+
+export interface ZoneSetDto {
+  metric: ZoneMetric
+  threshold: number | null
+  thresholdUpdatedOn: string | null
+  thresholdSource: string | null
+  thresholdMin: number
+  thresholdMax: number
+  optional: boolean
+  zoneCount: number
+  boundaries: number[]
+  defaultBoundaries: number[]
+  axisMin: number
+  axisMax: number
+  isCustomized: boolean
+}
+
+export interface SportZoneSettingsDto {
+  sport: ZoneSport
+  isCustomized: boolean
+  sets: ZoneSetDto[]
+}
+
+export interface ZoneSettingsResponse {
+  unitSystem: UnitSystem
+  sports: SportZoneSettingsDto[]
+}
+
+export interface ZoneSetUpdateDto {
+  metric: ZoneMetric
+  threshold: number | null
+  thresholdSource?: string | null
+  boundaries: number[] | null
+}
+
+export interface SportZoneSettingsRequest {
+  sets: ZoneSetUpdateDto[]
+}
+
+export interface HrTimeInZoneResponse {
+  sport: ZoneSport
+  days: number
+  workouts: number
+  totalSeconds: number
+  zones: { zone: number; seconds: number }[]
+}

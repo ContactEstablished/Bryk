@@ -15,6 +15,7 @@ public class Athlete : IAuditable
     public int YearsTraining { get; set; }
     public decimal TypicalWeeklyHours { get; set; }
     public MethodologyChoice Methodology { get; set; }
+    public UnitSystem UnitSystem { get; set; } = UnitSystem.Metric;
 
     public ICollection<AthleteSportProfile> SportProfiles { get; set; } = new List<AthleteSportProfile>();
     public ICollection<Event> Events { get; set; } = new List<Event>();
