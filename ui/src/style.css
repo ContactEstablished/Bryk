@@ -5,97 +5,149 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Bryk tokens (Claude Design refresh, 2026-11-28). Dark is the default;
+   [data-theme="light"] is the warm "soft light" variant. Raw values live here
+   only. Note: the brand accent is --brand (shadcn already uses --accent for
+   its neutral hover surface). */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* surfaces */
+  --bg: #0b0c0e;
+  --surface: #131518;
+  --surface-2: #1a1d21;
+  --surface-3: #23272c;
+  --line: #24282e;
+  --line-strong: #323840;
+  /* text (text-4 is decoration only, it fails 4.5:1) */
+  --text: #f2f3f5;
+  --text-2: #b5bac3;
+  --text-3: #808793;
+  --text-4: #565c67;
+  /* brand: --brand for fills, --brand-ink on top of it, --brand-text as text/line */
+  --brand: oklch(0.89 0.19 125);
+  --brand-ink: #0b0c0e;
+  --brand-text: oklch(0.89 0.19 125);
+  /* sport */
+  --swim: oklch(0.82 0.11 215);
+  --bike: oklch(0.78 0.15 60);
+  --run: oklch(0.72 0.17 340);
+  --strength: oklch(0.64 0.16 288);
+  /* status */
+  --good-c: oklch(0.80 0.15 160);
+  --warn-c: oklch(0.84 0.14 85);
+  --bad-c: oklch(0.70 0.19 25);
+  /* charts */
+  --chart-actual: #e6e8eb; /* actual load, fitness (CTL) */
+  --chart-alt: oklch(0.72 0.13 255); /* fatigue (ATL) */
+  --chart-muted: #3a4049; /* planned, daily load */
+  --chart-grid: #1e2227;
+  --z1: oklch(0.62 0.03 250);
+  --z2: oklch(0.74 0.09 225);
+  --z3: oklch(0.82 0.12 165);
+  --z4: oklch(0.84 0.14 85);
+  --z5: oklch(0.70 0.19 25);
+  --z6: oklch(0.70 0.18 350); /* bike power only */
+  --z7: oklch(0.62 0.17 300);
+  --sidebar-bg: #0e0f12;
+  --shadow-card: none;
+  --shadow-card-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
 
-  /* Bryk design palette — raw values live here only; theme vars reference them.
-     Source: Claude Design prototype (Bryk UI.zip styles.css). */
-  --bryk-bg-0: #0a0c10;
-  --bryk-bg-1: #11141a;
-  --bryk-bg-2: #181c24;
-  --bryk-bg-3: #20252f;
-  --bryk-line: #1f242d;
-  --bryk-line-2: #2a313d;
-  --bryk-fg-0: #f3f5f8;
-  --bryk-fg-1: #b6bcc7;
-  --bryk-fg-2: #7d8593;
-  --bryk-fg-3: #555c69;
-  --bryk-accent: oklch(0.68 0.19 250);
-  --bryk-accent-hi: oklch(0.78 0.19 250);
-  --bryk-accent-lo: oklch(0.55 0.18 250);
-  --bryk-accent-glow: oklch(0.68 0.19 250 / 0.18);
-  --bryk-accent-fg: #04060a;
-  --bryk-good: oklch(0.78 0.16 155);
-  --bryk-warn: oklch(0.82 0.15 75);
-  --bryk-bad: oklch(0.68 0.20 25);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-card-lg: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 60px rgba(0, 0, 0, 0.55);
+  /* Legacy --bryk-* names, still referenced by components and charts. */
+  --bryk-bg-0: var(--bg);
+  --bryk-bg-1: var(--surface);
+  --bryk-bg-2: var(--surface-2);
+  --bryk-bg-3: var(--surface-3);
+  --bryk-line: var(--line);
+  --bryk-line-2: var(--line-strong);
+  --bryk-fg-0: var(--text);
+  --bryk-fg-1: var(--text-2);
+  --bryk-fg-2: var(--text-3);
+  --bryk-fg-3: var(--text-4);
+  --bryk-accent: var(--brand);
+  --bryk-accent-hi: var(--brand-text);
+  --bryk-accent-lo: var(--brand);
+  --bryk-accent-glow: color-mix(in oklch, var(--brand) 14%, transparent);
+  --bryk-accent-fg: var(--brand-ink);
+  --bryk-good: var(--good-c);
+  --bryk-warn: var(--warn-c);
+  --bryk-bad: var(--bad-c);
+
+  /* shadcn-vue aliases */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface-2);
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-3);
+  /* shadcn's accent is its hover surface, not the brand accent — keep it neutral. */
+  --accent: var(--surface-2);
+  --accent-foreground: var(--text);
+  --destructive: var(--bad-c);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand-text);
+  --chart-1: var(--chart-actual);
+  --chart-2: var(--chart-alt);
+  --chart-3: var(--good-c);
+  --chart-4: var(--strength);
+  --chart-5: var(--swim);
+  --radius: 0.75rem;
+  --sidebar: var(--sidebar-bg);
+  --sidebar-foreground: var(--text-2);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-accent: var(--surface-2);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand-text);
 }
 
-.dark {
-  --background: var(--bryk-bg-0);
-  --foreground: var(--bryk-fg-0);
-  --card: var(--bryk-bg-1);
-  --card-foreground: var(--bryk-fg-0);
-  --popover: var(--bryk-bg-2);
-  --popover-foreground: var(--bryk-fg-0);
-  --primary: var(--bryk-accent);
-  --primary-foreground: var(--bryk-accent-fg);
-  --secondary: var(--bryk-bg-2);
-  --secondary-foreground: var(--bryk-fg-0);
-  --muted: var(--bryk-bg-2);
-  --muted-foreground: var(--bryk-fg-2);
-  /* shadcn's accent is its hover surface, not the brand accent — keep it neutral. */
-  --accent: var(--bryk-bg-2);
-  --accent-foreground: var(--bryk-fg-0);
-  --destructive: var(--bryk-bad);
-  --border: var(--bryk-line);
-  --input: var(--bryk-line-2);
-  --ring: var(--bryk-accent);
-  --chart-1: var(--bryk-accent);
-  --chart-2: oklch(0.78 0.16 75);
-  --chart-3: var(--bryk-good);
-  --chart-4: oklch(0.78 0.16 320);
-  --chart-5: oklch(0.78 0.16 195);
-  --sidebar: #0c0f14;
-  --sidebar-foreground: var(--bryk-fg-1);
-  --sidebar-primary: var(--bryk-accent);
-  --sidebar-primary-foreground: var(--bryk-accent-fg);
-  --sidebar-accent: var(--bryk-bg-2);
-  --sidebar-accent-foreground: var(--bryk-fg-0);
-  --sidebar-border: var(--bryk-line);
-  --sidebar-ring: var(--bryk-accent);
+/* Soft light: warm stone, never pure white. */
+[data-theme='light'] {
+  --bg: #e3e2dd;
+  --surface: #eeede9;
+  --surface-2: #e6e5e0;
+  --surface-3: #d8d7d1;
+  --line: #d3d2cb;
+  --line-strong: #bdbcb4;
+  --text: #191b1e;
+  --text-2: #3d424a;
+  --text-3: #5b616a;
+  --text-4: #8e939b;
+  --brand: oklch(0.87 0.2 125);
+  --brand-ink: #191b1e;
+  --brand-text: oklch(0.44 0.12 130);
+  --swim: oklch(0.5 0.11 225);
+  --bike: oklch(0.54 0.14 55);
+  --run: oklch(0.52 0.19 345);
+  --strength: oklch(0.45 0.17 290);
+  --good-c: oklch(0.48 0.13 158);
+  --warn-c: oklch(0.52 0.12 70);
+  --bad-c: oklch(0.52 0.2 27);
+  --chart-actual: #191b1e;
+  --chart-alt: oklch(0.5 0.15 255);
+  --chart-muted: #bfc1c2;
+  --chart-grid: #dcdbd5;
+  --z1: oklch(0.66 0.03 250);
+  --z2: oklch(0.6 0.1 225);
+  --z3: oklch(0.6 0.13 165);
+  --z4: oklch(0.66 0.14 80);
+  --z5: oklch(0.56 0.2 27);
+  --z6: oklch(0.52 0.19 350);
+  --z7: oklch(0.45 0.17 300);
+  --sidebar-bg: #dddcd6;
+  --shadow-card-lg: 0 8px 24px rgba(40, 36, 28, 0.12);
+}
+
+/* Fallback if volt is too big a move: keep a blue brand. */
+[data-accent='blue'] {
+  --brand: oklch(0.72 0.16 255);
+  --brand-text: oklch(0.72 0.16 255);
 }
 
 @theme inline {
@@ -151,32 +203,55 @@
   --color-border-strong: var(--bryk-line-2);
   --color-subtle: var(--bryk-fg-1);
   --color-faint: var(--bryk-fg-3);
+
+  /* Refresh tokens as utilities: bg-swim/15, text-brand-text, bg-surface-2 … */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-text: var(--brand-text);
+  --color-swim: var(--swim);
+  --color-bike: var(--bike);
+  --color-run: var(--run);
+  --color-strength: var(--strength);
+  --color-chart-actual: var(--chart-actual);
+  --color-chart-alt: var(--chart-alt);
+  --color-chart-muted: var(--chart-muted);
+  --color-chart-grid: var(--chart-grid);
+  --color-z1: var(--z1);
+  --color-z2: var(--z2);
+  --color-z3: var(--z3);
+  --color-z4: var(--z4);
+  --color-z5: var(--z5);
+  --color-z6: var(--z6);
+  --color-z7: var(--z7);
 }
 
-/* Mono uppercase micro-label — the design's signature "eyebrow" treatment. */
+/* Section/tile label: sentence case Inter Tight (mono eyebrows read as a terminal). */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-muted-foreground);
+  letter-spacing: 0;
+  color: var(--text-3);
 }
 
-/* Standard card: subtle vertical gradient + hairline border + inset highlight. */
+/* Container card: flat surface + hairline border. */
 @utility card-surface {
   position: relative;
-  background: linear-gradient(180deg, #131720 0%, #10141b 100%);
+  background: var(--surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 
-/* Card variant with a radial accent sheen in the top-right corner. */
+/* Formerly an accent sheen; the refresh keeps chrome neutral. */
 @utility card-glow {
-  background:
-    radial-gradient(600px 200px at 100% 0%, var(--bryk-accent-glow), transparent 60%),
-    linear-gradient(180deg, #131720 0%, #10141b 100%);
+  background: var(--surface);
 }
 
 /* Subtle raise on hover for tiles and panels. */
@@ -194,21 +269,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    /* Keep the layout still when a page grows tall enough to scroll. */
+    scrollbar-gutter: stable;
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     letter-spacing: -0.005em;
+    font-variant-numeric: tabular-nums;
     font-feature-settings: 'cv11', 'ss01', 'ss03';
-  }
-  /* Fixed accent-glow backdrop behind all content. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, var(--bryk-accent-glow), transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, oklch(0.68 0.19 250 / 0.08), transparent 60%);
   }
   #app {
     position: relative;
@@ -279,7 +348,7 @@
 }
 
 ::selection {
-  background: oklch(0.68 0.19 250 / 0.35);
+  background: color-mix(in oklch, var(--brand) 35%, transparent);
   color: var(--bryk-fg-0);
 }
 

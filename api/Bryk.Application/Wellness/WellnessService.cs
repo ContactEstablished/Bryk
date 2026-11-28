@@ -101,6 +101,10 @@ public class WellnessService(
         WeightKg = w.WeightKg,
         Soreness = w.Soreness,
         HrvMs = w.HrvMs,
-        Notes = w.Notes
+        Notes = w.Notes,
+        SleepScore = w.SleepScore,
+        Steps = w.Steps,
+        CaloriesBurned = w.CaloriesBurned,
+        AvgHr = w.AvgHr
     };
 }

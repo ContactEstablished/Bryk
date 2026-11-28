@@ -71,7 +71,7 @@ const acwrInBand = computed(() => {
           <span class="font-mono text-[11px] text-muted-foreground">{{ tsbLabel }}</span>
         </template>
       </MetricTile>
-      <MetricTile label="ACWR" :value="current?.acwr ?? null">
+      <MetricTile label="ACWR" :value="current?.acwr != null ? current.acwr.toFixed(2) : null">
         <template #footer>
           <span
             class="font-mono text-[11px]"

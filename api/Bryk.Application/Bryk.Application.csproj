@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Training\Workouts\Streams\DemoRoutes.json" LogicalName="Bryk.DemoRoutes.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Bryk.Domain\Bryk.Domain.csproj" />
   </ItemGroup>
 

@@ -37,7 +37,7 @@ function formatDay(iso: string): string {
       :class="
         modelValue === c.plannedWorkoutId
           ? 'border-primary bg-primary-glow'
-          : 'border-border-strong hover:border-[#3a4252]'
+          : 'border-border-strong hover:border-text-3'
       "
     >
       <input
@@ -55,7 +55,7 @@ function formatDay(iso: string): string {
       </span>
       <span class="font-mono text-[11px] text-muted-foreground">{{ formatDay(c.scheduledDate) }}</span>
       <span
-        class="rounded border border-border px-1.5 py-px font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground"
+        class="rounded border border-border px-1.5 py-px text-[11px] font-medium text-muted-foreground"
       >
         {{ dayLabel(c.dayOffset) }}
       </span>
@@ -64,7 +64,7 @@ function formatDay(iso: string): string {
     <!-- An unplanned import is first-class and must always be one click away. -->
     <label
       class="flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2 transition-colors duration-[120ms]"
-      :class="modelValue === null ? 'border-primary bg-primary-glow' : 'border-border-strong hover:border-[#3a4252]'"
+      :class="modelValue === null ? 'border-primary bg-primary-glow' : 'border-border-strong hover:border-text-3'"
     >
       <input
         type="radio"

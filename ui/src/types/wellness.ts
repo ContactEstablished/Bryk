@@ -15,7 +15,16 @@ export interface WellnessEntryRequest {
   notes: string | null
 }
 
-export interface WellnessEntryResponse extends WellnessEntryRequest {
+// Device vitals arrive from a connected wearable; the manual PUT never writes them. Optional so
+// fixtures and older payloads without them stay valid.
+export interface DeviceVitals {
+  sleepScore?: number | null
+  steps?: number | null
+  caloriesBurned?: number | null
+  avgHr?: number | null
+}
+
+export interface WellnessEntryResponse extends WellnessEntryRequest, DeviceVitals {
   id: string
   date: string
 }
@@ -35,6 +44,10 @@ export interface WellnessDailyPoint {
   weightKg: number | null
   soreness: number | null
   hrvMs: number | null
+  sleepScore?: number | null
+  steps?: number | null
+  caloriesBurned?: number | null
+  avgHr?: number | null
 }
 
 export interface WellnessSummaryResponse {
@@ -47,6 +60,10 @@ export interface WellnessSummaryResponse {
   weightKg: WellnessMetricSummary
   soreness: WellnessMetricSummary
   hrvMs: WellnessMetricSummary
+  sleepScore?: WellnessMetricSummary
+  steps?: WellnessMetricSummary
+  caloriesBurned?: WellnessMetricSummary
+  avgHr?: WellnessMetricSummary
   days: WellnessDailyPoint[]
   hasAnyEntries: boolean
 }
@@ -54,3 +71,4 @@ export interface WellnessSummaryResponse {
 // The six metric keys, in entry order. Exported because 20-4's tile helpers key off it.
 export type WellnessMetricKey =
   | 'sleepHours' | 'sleepQuality' | 'restingHr' | 'weightKg' | 'soreness' | 'hrvMs'
+  | 'sleepScore' | 'steps' | 'caloriesBurned' | 'avgHr'

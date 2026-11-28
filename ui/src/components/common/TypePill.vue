@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { cva } from 'class-variance-authority'
+import { Bike, Dumbbell, Footprints, Medal, Waves, type LucideIcon } from 'lucide-vue-next'
 import type { PillKind } from '@/components/common/pills'
 
 const props = withDefaults(
@@ -9,24 +11,37 @@ const props = withDefaults(
   { kind: 'neutral' },
 )
 
-// Hues from the design prototype's up-pill variants, keyed by sport.
+// Sport pill: glyph + label on a 15% tint of the sport colour, no outline,
+// so sport never relies on colour alone.
 const pill = cva(
-  'inline-flex items-center rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em]',
+  'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium leading-5 capitalize whitespace-nowrap',
   {
     variants: {
       kind: {
-        run: 'text-primary-hi border-primary-lo bg-primary-glow',
-        bike: 'text-warn border-[oklch(0.6_0.12_75)] bg-[oklch(0.5_0.12_75_/_0.15)]',
-        swim: 'text-[oklch(0.78_0.16_195)] border-[oklch(0.55_0.12_195)] bg-[oklch(0.5_0.12_195_/_0.15)]',
-        strength: 'text-[oklch(0.78_0.16_320)] border-[oklch(0.55_0.12_320)] bg-[oklch(0.5_0.12_320_/_0.15)]',
-        triathlon: 'text-good border-[oklch(0.55_0.1_155)] bg-[oklch(0.5_0.1_155_/_0.15)]',
-        neutral: 'text-subtle border-border-strong bg-muted',
+        run: 'text-run bg-run/15',
+        bike: 'text-bike bg-bike/15',
+        swim: 'text-swim bg-swim/15',
+        strength: 'text-strength bg-strength/15',
+        triathlon: 'text-text-2 bg-surface-3',
+        neutral: 'text-text-2 bg-surface-3',
       },
     },
   },
 )
+
+const icons: Partial<Record<PillKind, LucideIcon>> = {
+  run: Footprints,
+  bike: Bike,
+  swim: Waves,
+  strength: Dumbbell,
+  triathlon: Medal,
+}
+const icon = computed(() => icons[props.kind])
 </script>
 
 <template>
-  <span :class="pill({ kind: props.kind })"><slot /></span>
+  <span :class="pill({ kind: props.kind })">
+    <component :is="icon" v-if="icon" :size="12" :stroke-width="2.25" aria-hidden="true" />
+    <slot />
+  </span>
 </template>

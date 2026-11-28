@@ -68,13 +68,13 @@ const fraction = computed(() =>
         <template #center>
           <span
             v-if="days != null && days <= 1"
-            class="bg-[linear-gradient(180deg,var(--bryk-fg-0),#888c98)] bg-clip-text text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-transparent"
+            class="text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-foreground"
           >
             {{ days <= 0 ? 'Today' : 'Tomorrow' }}
           </span>
           <template v-else>
             <span
-              class="bg-[linear-gradient(180deg,var(--bryk-fg-0),#888c98)] bg-clip-text text-4xl font-bold leading-[0.9] tracking-[-0.05em] tabular-nums text-transparent"
+              class="text-4xl font-bold leading-[0.9] tracking-[-0.05em] tabular-nums text-foreground"
             >
               {{ animatedWeeks }}
             </span>

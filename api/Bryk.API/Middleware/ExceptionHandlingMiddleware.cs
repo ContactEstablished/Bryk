@@ -48,6 +48,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
 
             var (statusCode, message) = ex switch
             {
+                Bryk.Application.Coach.CoachLlmException coach => (HttpStatusCode.BadGateway, coach.Message),
                 KeyNotFoundException => (HttpStatusCode.NotFound, "The requested resource was not found."),
                 ArgumentException => (HttpStatusCode.BadRequest, "Invalid request."),
                 InvalidOperationException => (HttpStatusCode.Conflict, "The operation could not be completed due to the current state of the resource."),

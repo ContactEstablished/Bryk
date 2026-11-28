@@ -11,7 +11,9 @@ import ComplianceLegend from '@/components/calendar/ComplianceLegend.vue'
 import DayDetailPopover from '@/components/calendar/DayDetailPopover.vue'
 import MonthWeekToggle from '@/components/calendar/MonthWeekToggle.vue'
 import WeekStrip from '@/components/calendar/WeekStrip.vue'
-import { DRAG_RESCHEDULE_KEY } from '@/composables/injectionKeys'
+import { CALENDAR_VITALS_KEY, DRAG_RESCHEDULE_KEY } from '@/composables/injectionKeys'
+import { getWellnessRange } from '@/services/wellness'
+import type { WellnessEntryResponse } from '@/types/wellness'
 import { useDragReschedule, type PlanWindow } from '@/composables/useDragReschedule'
 import { isoDate } from '@/lib/calendar'
 import { useCalendarStore } from '@/stores/calendar'
@@ -199,6 +201,33 @@ onMounted(() => {
   }
   void loadPlanWindows()
 })
+
+// Daily vitals (sleep score, steps, ...) for whatever window the feed covers. Best-effort: the
+// calendar renders fine without them.
+const vitals = ref(new Map<string, WellnessEntryResponse>())
+provide(CALENDAR_VITALS_KEY, vitals)
+watch(
+  days,
+  async (list) => {
+    if (!list.length) return
+    const from = list[0].date
+    // The server refuses a future `to`, and there are no vitals for days that haven't happened yet.
+    const today = new Date().toISOString().slice(0, 10)
+    const last = list[list.length - 1].date
+    const to = last > today ? today : last
+    if (from > to) {
+      vitals.value = new Map()
+      return
+    }
+    try {
+      const rows = await getWellnessRange(from, to)
+      vitals.value = new Map(rows.map((r) => [r.date, r]))
+    } catch {
+      /* vitals are decoration here */
+    }
+  },
+  { immediate: true },
+)
 
 // Recompute feed when anchor or view mode changes
 watch([anchorDate, viewMode], () => loadForAnchor())

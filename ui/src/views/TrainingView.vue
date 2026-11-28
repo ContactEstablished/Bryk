@@ -275,7 +275,7 @@ const isSubmitting = form.isSubmitting
         <div
           v-for="(field, index) in fields"
           :key="field.key"
-          class="mt-4 space-y-4 rounded-[10px] border border-border bg-[#0e1218] p-4"
+          class="mt-4 space-y-4 rounded-[10px] border border-border bg-surface-2 p-4"
         >
           <div class="flex items-center justify-between">
             <span class="eyebrow">Workout {{ index + 1 }}</span>

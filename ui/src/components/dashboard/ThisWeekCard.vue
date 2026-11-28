@@ -115,7 +115,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
         <li
           v-for="session in sessions"
           :key="session.id"
-          class="grid grid-cols-[56px_1fr_auto] items-center gap-3 rounded-[10px] border bg-[#0e1218] p-3 transition-colors duration-[120ms]"
+          class="grid grid-cols-[56px_1fr_auto] items-center gap-3 rounded-[10px] border bg-surface-2 p-3 transition-colors duration-[120ms]"
           :class="
             session.scheduledDate === today
               ? 'border-primary shadow-[inset_0_0_0_1px_var(--bryk-accent),0_8px_24px_var(--bryk-accent-glow)]'
@@ -127,7 +127,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
               {{ dayNumber(session.scheduledDate) }}
             </div>
             <div
-              class="font-mono text-[10px] uppercase tracking-[0.1em]"
+              class="text-[11px] font-medium"
               :class="session.scheduledDate === today ? 'text-primary-hi' : 'text-muted-foreground'"
             >
               {{ session.scheduledDate === today ? 'Today' : weekdayShort(session.scheduledDate) }}

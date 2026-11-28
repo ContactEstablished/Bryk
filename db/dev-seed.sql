@@ -121,12 +121,19 @@ VALUES
 --     Bike ThresholdValue = FTP (W); Run = threshold pace (sec/km);
 --     Swim = threshold pace (sec/100m); Lt2 doubles as threshold-HR for HR-load.
 INSERT INTO AthleteSportProfiles
-    (Id, AthleteId, Sport, IsActive, ThresholdValue, Lt1, Lt2, CustomZonesJson, CreatedAt, UpdatedAt)
+    (Id, AthleteId, Sport, IsActive, ThresholdValue, Lt1, Lt2, CustomZonesJson,
+     ThresholdUpdatedOn, ThresholdSource, Lt2UpdatedOn, Lt2Source, CriticalPower, CriticalPowerUpdatedOn, CriticalPowerSource,
+     CreatedAt, UpdatedAt)
 VALUES
-    (NEWID(), @AthleteId, 2 /*Bike*/,     1, 250.00, 135.0, 165.0, NULL, @Now, @Now),
-    (NEWID(), @AthleteId, 3 /*Run*/,      1, 255.00, 140.0, 170.0, NULL, @Now, @Now),  -- 4:15/km
-    (NEWID(), @AthleteId, 1 /*Swim*/,     1,  95.00, 130.0, 160.0, NULL, @Now, @Now),  -- 1:35/100m
-    (NEWID(), @AthleteId, 5 /*Strength*/, 1, NULL,   NULL,  NULL,  NULL, @Now, @Now);
+    (NEWID(), @AthleteId, 2 /*Bike*/,     1, 250.00, 135.0, 165.0, NULL,
+     DATEADD(DAY, -18, @Today), N'20-min test', DATEADD(DAY, -18, @Today), N'20-min test', NULL, NULL, NULL, @Now, @Now),
+    (NEWID(), @AthleteId, 3 /*Run*/,      1, 255.00, 140.0, 170.0, NULL,                    -- 4:15/km
+     DATEADD(DAY, -26, @Today), N'30-min test', DATEADD(DAY, -26, @Today), N'30-min test',
+     310.00, DATEADD(DAY, -26, @Today), N'From a watch or foot pod', @Now, @Now),
+    (NEWID(), @AthleteId, 1 /*Swim*/,     1,  95.00, 130.0, 160.0, NULL,                    -- 1:35/100m
+     DATEADD(DAY, -29, @Today), N'400 + 200 m test', DATEADD(DAY, -29, @Today), N'Estimated from swim sessions', NULL, NULL, NULL, @Now, @Now),
+    (NEWID(), @AthleteId, 5 /*Strength*/, 1, NULL,   NULL,  NULL,  NULL,
+     NULL, NULL, NULL, NULL, NULL, NULL, NULL, @Now, @Now);
 
 -- 2.3 Events (A race ~8wk out drives the plan + primary goal; plus B and C) -----
 INSERT INTO Events
@@ -152,18 +159,18 @@ VALUES
     (NEWID(), @AthleteId, 3 /*GpsWatch*/,   NULL,       N'Garmin Forerunner 965',  @Now, @Now);
 
 -- 2.6 Zone overrides — Bike power (Metric=Power=1) so /zones shows "Customized" --
---     Absolute watts, personalised from FTP 250 (computed Coggan bands differ, so
---     IsOverride lights up). Z7 is open-ended (UpperBound NULL).
+--     Stored as fractions of FTP (250 W -> 0/140/190/228/265/300/375 W), which
+--     differ from the computed Coggan bands so IsOverride lights up. Z7 is open.
 INSERT INTO AthleteSportZones
-    (Id, AthleteId, Sport, ZoneNumber, Metric, LowerBound, UpperBound, CreatedAt, UpdatedAt)
+    (Id, AthleteId, Sport, ZoneNumber, Metric, LowerPct, UpperPct, CreatedAt, UpdatedAt)
 VALUES
-    (NEWID(), @AthleteId, 2, 1, 1,   0.00, 140.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 2, 1, 140.00, 190.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 3, 1, 190.00, 228.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 4, 1, 228.00, 265.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 5, 1, 265.00, 300.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 6, 1, 300.00, 375.00, @Now, @Now),
-    (NEWID(), @AthleteId, 2, 7, 1, 375.00, NULL,   @Now, @Now);
+    (NEWID(), @AthleteId, 2, 1, 1, 0.000, 0.560, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 2, 1, 0.560, 0.760, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 3, 1, 0.760, 0.912, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 4, 1, 0.912, 1.060, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 5, 1, 1.060, 1.200, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 6, 1, 1.200, 1.500, @Now, @Now),
+    (NEWID(), @AthleteId, 2, 7, 1, 1.500, NULL,  @Now, @Now);
 
 -- 2.7 Training plan (active, ~8 weeks: starts week -2, ends +6wk; linked to A) ---
 INSERT INTO TrainingPlans

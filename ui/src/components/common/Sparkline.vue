@@ -35,7 +35,7 @@ const areaPath = computed(
   () => `${linePath.value} L ${props.width - 1} ${props.height - 1} L 1 ${props.height - 1} Z`,
 )
 
-const stroke = computed(() => (props.accent ? 'var(--bryk-accent-hi)' : 'var(--bryk-fg-2)'))
+const stroke = computed(() => (props.accent ? 'var(--text-2)' : 'var(--text-3)'))
 
 const lastPoint = computed(() => points.value[points.value.length - 1])
 </script>
@@ -51,7 +51,7 @@ const lastPoint = computed(() => points.value[points.value.length - 1])
   >
     <defs>
       <linearGradient :id="gradientId" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" :stop-color="stroke" stop-opacity="0.35" />
+        <stop offset="0%" :stop-color="stroke" stop-opacity="0" />
         <stop offset="100%" :stop-color="stroke" stop-opacity="0" />
       </linearGradient>
     </defs>

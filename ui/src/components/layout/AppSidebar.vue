@@ -10,9 +10,15 @@ import {
   Gauge,
   CalendarDays,
   CalendarRange,
+  Cable,
+  Moon,
+  Sun,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-vue-next'
 import { useProfileStore } from '@/stores/profile'
+import { useCoachStore } from '@/stores/coach'
+import { useTheme, type Theme } from '@/composables/useTheme'
 
 interface NavItem {
   icon: LucideIcon
@@ -20,17 +26,26 @@ interface NavItem {
   // Navigable items carry a route target + name; inert items omit both.
   to?: string
   routeName?: string
+  badge?: () => number
 }
 
 const route = useRoute()
 const profileStore = useProfileStore()
+const coachStore = useCoachStore()
+const { theme, setTheme } = useTheme()
+const themes: { value: Theme; label: string; icon: LucideIcon }[] = [
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'light', label: 'Soft light', icon: Sun },
+]
 
 onMounted(() => {
   if (!profileStore.required) void profileStore.loadRequired()
+  void coachStore.load()
 })
 
 const trainItems: NavItem[] = [
   { icon: Home, label: 'Dashboard', to: '/', routeName: 'home' },
+  { icon: Sparkles, label: 'Coach', to: '/coach', routeName: 'coach', badge: () => coachStore.pendingCount },
   { icon: Gauge, label: 'Zones', to: '/zones', routeName: 'zones' },
   { icon: CalendarRange, label: 'Training', to: '/plans', routeName: 'plans' },
   { icon: CalendarDays, label: 'Calendar', to: '/calendar', routeName: 'calendar' },
@@ -41,6 +56,7 @@ const trainItems: NavItem[] = [
 
 const accountItems: NavItem[] = [
   { icon: User, label: 'Profile', to: '/profile', routeName: 'profile' },
+  { icon: Cable, label: 'Connections', to: '/connections', routeName: 'connections' },
 ]
 
 // The mobile tab bar only shows navigable destinations.
@@ -64,34 +80,49 @@ const itemBase =
 
 function itemClass(item: NavItem): string {
   if (isActive(item))
-    return 'bg-[linear-gradient(180deg,#181c24,#14181f)] border-border-strong text-foreground'
+    return 'bg-surface-2 text-foreground'
   if (item.to) return 'text-subtle hover:bg-muted hover:text-foreground'
   return 'text-faint'
 }
 
 function iconClass(item: NavItem): string {
-  return isActive(item) ? 'text-primary-hi' : 'text-muted-foreground'
+  return isActive(item) ? 'text-brand-text' : 'text-muted-foreground'
 }
 </script>
 
 <template>
   <!-- Desktop sidebar -->
   <aside
-    class="sticky top-0 hidden h-screen flex-col gap-0.5 border-r border-sidebar-border bg-[linear-gradient(180deg,#0c0f14_0%,#090b10_100%)] px-3 py-5 md:flex"
+    class="sticky top-0 hidden h-screen flex-col gap-0.5 border-r border-sidebar-border bg-sidebar px-3 py-5 md:flex"
   >
     <!-- Brand -->
     <div class="flex items-center gap-3 px-3 pb-4">
       <div
-        class="flex size-[30px] items-center justify-center rounded-lg bg-gradient-to-br from-primary-hi to-primary-lo text-sm font-extrabold tracking-[-0.04em] text-primary-foreground shadow-[0_0_0_1px_oklch(0.68_0.19_250_/_0.4),0_6px_20px_var(--bryk-accent-glow)]"
+        class="flex size-[30px] items-center justify-center rounded-lg bg-brand text-sm font-extrabold tracking-[-0.04em] text-brand-ink"
       >
         B
       </div>
       <span class="text-[17px] font-bold tracking-[-0.03em] text-foreground">Bryk</span>
       <span
-        class="ml-auto rounded border border-border-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
+        class="ml-auto rounded border border-border-strong px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground"
       >
         PRO
       </span>
+    </div>
+
+    <!-- Theme switcher -->
+    <div class="mx-1 mb-2 grid grid-cols-2 gap-0.5 rounded-[10px] bg-surface-2 p-0.5" role="group" aria-label="Theme">
+      <button
+        v-for="t in themes"
+        :key="t.value"
+        type="button"
+        class="flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[12px] font-medium transition-colors"
+        :class="theme === t.value ? 'bg-surface-3 text-foreground' : 'text-muted-foreground hover:text-foreground'"
+        :aria-pressed="theme === t.value"
+        @click="setTheme(t.value)"
+      >
+        <component :is="t.icon" :size="13" /> {{ t.label }}
+      </button>
     </div>
 
     <!-- TRAIN section -->
@@ -104,18 +135,21 @@ function iconClass(item: NavItem): string {
           :class="[itemBase, itemClass(item)]"
           :aria-current="isActive(item) ? 'page' : undefined"
         >
-          <span
-            class="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary-hi transition-[transform,opacity] duration-200"
-            :class="isActive(item) ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'"
-          />
           <component :is="item.icon" :size="16" :class="iconClass(item)" />
           <span>{{ item.label }}</span>
+          <span
+            v-if="item.badge && item.badge() > 0"
+            class="ml-auto min-w-5 rounded-full bg-brand px-1.5 text-center text-[11px] leading-5 font-semibold text-brand-ink"
+            :data-testid="`nav-badge-${item.routeName}`"
+          >
+            {{ item.badge() }}
+          </span>
         </RouterLink>
         <div v-else :class="[itemBase, itemClass(item)]">
           <component :is="item.icon" :size="16" class="text-faint" />
           <span>{{ item.label }}</span>
           <span
-            class="ml-auto rounded border border-border px-1 py-px font-mono text-[9px] uppercase tracking-[0.08em] text-faint"
+            class="ml-auto rounded border border-border px-1 py-px text-[11px] font-medium text-faint"
           >
             soon
           </span>
@@ -133,10 +167,6 @@ function iconClass(item: NavItem): string {
         :class="[itemBase, itemClass(item)]"
         :aria-current="isActive(item) ? 'page' : undefined"
       >
-        <span
-          class="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary-hi transition-[transform,opacity] duration-200"
-          :class="isActive(item) ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0'"
-        />
         <component :is="item.icon" :size="16" :class="iconClass(item)" />
         <span>{{ item.label }}</span>
       </RouterLink>
@@ -145,7 +175,7 @@ function iconClass(item: NavItem): string {
     <!-- Athlete footer -->
     <div class="mt-auto flex items-center gap-3 border-t border-sidebar-border px-3 pt-3">
       <div
-        class="flex size-8 items-center justify-center rounded-full border border-border-strong bg-gradient-to-br from-[#2a3340] to-[#161a22] text-[11px] font-bold text-subtle"
+        class="flex size-8 items-center justify-center rounded-full border border-border-strong bg-surface-3 text-[11px] font-bold text-subtle"
       >
         {{ initials }}
       </div>

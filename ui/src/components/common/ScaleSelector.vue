@@ -38,7 +38,7 @@ const gridClass = computed(() =>
         :class="
           modelValue === v
             ? 'border-primary bg-gradient-to-b from-primary to-primary-lo text-primary-foreground shadow-[0_4px_14px_var(--bryk-accent-glow)]'
-            : 'border-border-strong bg-[#0d1015] text-subtle hover:border-[#3a4252] hover:text-foreground'
+            : 'border-border-strong bg-surface-2 text-subtle hover:border-text-3 hover:text-foreground'
         "
         :aria-pressed="modelValue === v"
         @click="emit('update:modelValue', v)"
@@ -48,7 +48,7 @@ const gridClass = computed(() =>
     </div>
     <div
       v-if="labels"
-      class="mt-1.5 flex justify-between font-mono text-[9.5px] uppercase tracking-[0.1em] text-faint"
+      class="mt-1.5 flex justify-between text-[11px] font-medium text-faint"
     >
       <span>{{ labels[0] }}</span>
       <span>{{ labels[1] }}</span>

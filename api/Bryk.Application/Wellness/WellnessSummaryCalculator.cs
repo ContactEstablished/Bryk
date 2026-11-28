@@ -37,6 +37,10 @@ public static class WellnessSummaryCalculator
             WeightKg = Summarize(current, prior, e => e.WeightKg),
             Soreness = Summarize(current, prior, e => e.Soreness),
             HrvMs = Summarize(current, prior, e => e.HrvMs),
+            SleepScore = Summarize(current, prior, e => e.SleepScore),
+            Steps = Summarize(current, prior, e => e.Steps),
+            CaloriesBurned = Summarize(current, prior, e => e.CaloriesBurned),
+            AvgHr = Summarize(current, prior, e => e.AvgHr),
             // Sparse and ascending over the full 14 days; entries outside that span are ignored even if
             // the caller passes them.
             Days = entries
@@ -50,7 +54,11 @@ public static class WellnessSummaryCalculator
                     RestingHr = e.RestingHr,
                     WeightKg = e.WeightKg,
                     Soreness = e.Soreness,
-                    HrvMs = e.HrvMs
+                    HrvMs = e.HrvMs,
+                    SleepScore = e.SleepScore,
+                    Steps = e.Steps,
+                    CaloriesBurned = e.CaloriesBurned,
+                    AvgHr = e.AvgHr
                 })
                 .ToList(),
             // The caller loads exactly the 14-day window, so this answers "has this athlete logged

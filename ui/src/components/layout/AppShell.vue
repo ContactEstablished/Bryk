@@ -17,7 +17,7 @@ defineProps<{
       >
         <div>
           <h1 class="text-[21px] font-bold tracking-[-0.025em]">{{ title }}</h1>
-          <p v-if="subtitle" class="font-mono text-xs text-muted-foreground">{{ subtitle }}</p>
+          <p v-if="subtitle" class="text-[13px] text-muted-foreground">{{ subtitle }}</p>
         </div>
         <div class="flex-1" />
         <slot name="actions" />

@@ -11,6 +11,10 @@ public class WellnessEntryResponse
     public int? Soreness { get; set; }
     public int? HrvMs { get; set; }
     public string? Notes { get; set; }
+    public int? SleepScore { get; set; }
+    public int? Steps { get; set; }
+    public int? CaloriesBurned { get; set; }
+    public int? AvgHr { get; set; }
 }
 
 // One metric's 7-day picture. Average is over the days that CARRY a value — a missing day is missing,
@@ -33,6 +37,10 @@ public class WellnessDailyPointDto
     public decimal? WeightKg { get; set; }
     public int? Soreness { get; set; }
     public int? HrvMs { get; set; }
+    public int? SleepScore { get; set; }
+    public int? Steps { get; set; }
+    public int? CaloriesBurned { get; set; }
+    public int? AvgHr { get; set; }
 }
 
 public class WellnessSummaryResponse
@@ -46,6 +54,10 @@ public class WellnessSummaryResponse
     public WellnessMetricSummaryDto WeightKg { get; set; } = new();
     public WellnessMetricSummaryDto Soreness { get; set; } = new();
     public WellnessMetricSummaryDto HrvMs { get; set; } = new();
+    public WellnessMetricSummaryDto SleepScore { get; set; } = new();
+    public WellnessMetricSummaryDto Steps { get; set; } = new();
+    public WellnessMetricSummaryDto CaloriesBurned { get; set; } = new();
+    public WellnessMetricSummaryDto AvgHr { get; set; } = new();
     public IReadOnlyList<WellnessDailyPointDto> Days { get; set; } = [];
     public bool HasAnyEntries { get; set; }
 }

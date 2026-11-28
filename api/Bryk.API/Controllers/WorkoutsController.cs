@@ -1,5 +1,6 @@
 using Asp.Versioning;
 using Bryk.Application.Training.Workouts;
+using Bryk.Application.Training.Workouts.Streams;
 using Bryk.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +9,7 @@ namespace Bryk.API.Controllers;
 [ApiController]
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")]
-public class WorkoutsController(IWorkoutService workoutService) : ControllerBase
+public class WorkoutsController(IWorkoutService workoutService, IWorkoutStreamService streamService) : ControllerBase
 {
     /// <summary>Logs a completed workout (session + optional per-step actuals) for the current athlete.</summary>
     [HttpPost]
@@ -23,6 +24,14 @@ public class WorkoutsController(IWorkoutService workoutService) : ControllerBase
     public async Task<IActionResult> GetAsync(Guid id, CancellationToken cancellationToken)
     {
         WorkoutResponse result = await workoutService.GetAsync(id, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>The workout's time series (HR, power, speed, elevation, position) with zones, peaks and splits.</summary>
+    [HttpGet("{id:guid}/streams")]
+    public async Task<IActionResult> GetStreamsAsync(Guid id, CancellationToken cancellationToken)
+    {
+        WorkoutStreamsResponse result = await streamService.GetAsync(id, cancellationToken);
         return Ok(result);
     }
 

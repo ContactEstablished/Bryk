@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Activity } from 'lucide-vue-next'
 import { useOnboardingStore } from '@/stores/onboarding'
 import AppShell from '@/components/layout/AppShell.vue'
+import CoachTeaserCard from '@/components/dashboard/CoachTeaserCard.vue'
 import PrimaryGoalCard from '@/components/dashboard/PrimaryGoalCard.vue'
 import RestingHrCard from '@/components/dashboard/RestingHrCard.vue'
 import SleepCard from '@/components/dashboard/SleepCard.vue'
@@ -14,6 +15,7 @@ import WeightCard from '@/components/dashboard/WeightCard.vue'
 import HrvCard from '@/components/dashboard/HrvCard.vue'
 import FormCard from '@/components/dashboard/FormCard.vue'
 import RecentActivityCard from '@/components/dashboard/RecentActivityCard.vue'
+import DailyVitalsCard from '@/components/dashboard/DailyVitalsCard.vue'
 import WellnessQuickEntryCard from '@/components/wellness/WellnessQuickEntryCard.vue'
 
 const router = useRouter()
@@ -95,6 +97,11 @@ const formattedDate = computed(() => {
       <FormCard />
     </div>
 
+    <!-- Device vitals: sleep score, calories, steps, avg/resting HR -->
+    <div class="stagger-in">
+      <DailyVitalsCard />
+    </div>
+
     <!-- Wellness: today's entry plus the two metrics with no tile of their own -->
     <div class="stagger-in grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div class="lg:col-span-2">
@@ -109,7 +116,10 @@ const formattedDate = computed(() => {
       <div class="lg:col-span-2">
         <ThisWeekCard />
       </div>
-      <PrimaryGoalCard />
+      <div class="flex flex-col gap-4">
+        <CoachTeaserCard />
+        <PrimaryGoalCard />
+      </div>
     </div>
 
     <!-- Bottom: recent activity -->

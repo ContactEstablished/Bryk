@@ -64,7 +64,7 @@ function onPointerDown(event: PointerEvent) {
     <!-- Unplanned tag -->
     <span
       v-if="item.isUnplanned"
-      class="shrink-0 rounded-sm border border-border-strong px-1 font-mono text-[9px] uppercase text-faint"
+      class="shrink-0 rounded-sm border border-border-strong px-1 text-[11px] text-faint"
     >
       unplanned
     </span>
@@ -72,7 +72,7 @@ function onPointerDown(event: PointerEvent) {
     <!-- Event priority badge -->
     <span
       v-if="priorityLabel"
-      class="shrink-0 rounded-sm border border-border-strong px-1 font-mono text-[9px] uppercase text-faint"
+      class="shrink-0 rounded-sm border border-border-strong px-1 text-[11px] text-faint"
     >
       {{ priorityLabel }}
     </span>

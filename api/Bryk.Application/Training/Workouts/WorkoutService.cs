@@ -205,6 +205,7 @@ public class WorkoutService(
     {
         Id = w.Id,
         PlannedWorkoutId = w.PlannedWorkoutId,
+        PlannedTitle = w.PlannedWorkout?.Title,
         Sport = w.Sport,
         CompletedDate = w.CompletedDate,
         ActualDurationSeconds = w.ActualDurationSeconds,

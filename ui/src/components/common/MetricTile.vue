@@ -48,7 +48,7 @@ const displayValue = computed(() => {
       <h3 class="eyebrow">{{ label }}</h3>
       <span
         v-if="placeholder"
-        class="ml-auto rounded border border-border px-1 py-px font-mono text-[9px] uppercase tracking-[0.08em] text-faint"
+        class="ml-auto rounded border border-border px-1 py-px text-[11px] font-medium text-faint"
       >
         soon
       </span>

@@ -10,6 +10,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/coach',
+      name: 'coach',
+      component: () => import('@/views/CoachView.vue'),
+    },
+    {
       path: '/calendar',
       name: 'calendar',
       component: () => import('@/views/CalendarView.vue'),
@@ -53,6 +58,11 @@ const router = createRouter({
       path: '/workouts/:id',
       name: 'workout-detail',
       component: () => import('@/views/WorkoutDetailView.vue'),
+    },
+    {
+      path: '/connections',
+      name: 'connections',
+      component: () => import('@/views/ConnectionsView.vue'),
     },
     {
       path: '/zones',

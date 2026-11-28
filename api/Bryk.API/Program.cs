@@ -118,6 +118,7 @@ builder.Services.AddScoped<IThisWeekService, ThisWeekService>();
 builder.Services.AddScoped<IZoneService, ZoneService>();
 builder.Services.AddScoped<Bryk.Application.Training.Load.ILoadService, Bryk.Application.Training.Load.LoadService>();
 builder.Services.AddScoped<Bryk.Application.Training.Workouts.IWorkoutService, Bryk.Application.Training.Workouts.WorkoutService>();
+builder.Services.AddScoped<Bryk.Application.Training.Workouts.Streams.IWorkoutStreamService, Bryk.Application.Training.Workouts.Streams.WorkoutStreamService>();
 builder.Services.AddScoped<Bryk.Application.Analytics.IAnalyticsService, Bryk.Application.Analytics.AnalyticsService>();
 builder.Services.AddScoped<Bryk.Application.Calendar.ICalendarService, Bryk.Application.Calendar.CalendarService>();
 builder.Services.AddScoped<Bryk.Application.Training.Periodization.IPeriodizationService, Bryk.Application.Training.Periodization.PeriodizationService>();
@@ -126,6 +127,11 @@ builder.Services.AddScoped<Bryk.Application.ActivityFiles.IActivityFileParser, B
 builder.Services.AddScoped<Bryk.Application.ActivityFiles.IActivityFileParser, Bryk.Infrastructure.ActivityFiles.GpxActivityParser>();
 builder.Services.AddScoped<Bryk.Application.ActivityFiles.IActivityFileService, Bryk.Application.ActivityFiles.ActivityFileService>();
 builder.Services.AddScoped<Bryk.Application.Wellness.IWellnessService, Bryk.Application.Wellness.WellnessService>();
+builder.Services.AddSingleton<Bryk.Application.Connections.IGarminBridge, Bryk.Infrastructure.Services.GarminPythonBridge>();
+builder.Services.AddScoped<Bryk.Application.Connections.IConnectionsService, Bryk.Application.Connections.ConnectionsService>();
+builder.Services.AddHttpClient<Bryk.Application.Coach.ICoachLlm, Bryk.Infrastructure.Services.OpenRouterCoachLlm>(c => c.Timeout = TimeSpan.FromSeconds(90));
+builder.Services.AddSingleton<Bryk.Application.Coach.ICoachReviewStore, Bryk.Infrastructure.Services.FileCoachReviewStore>();
+builder.Services.AddScoped<Bryk.Application.Coach.ICoachService, Bryk.Application.Coach.CoachService>();
 
 var app = builder.Build();
 

@@ -48,11 +48,11 @@ function fmt(n: number | undefined): string {
     <!-- Accessible legend (the SVG is aria-hidden). -->
     <div class="flex flex-wrap gap-4 font-mono text-[11px] text-muted-foreground">
       <span class="inline-flex items-center gap-1.5">
-        <i class="size-2 rounded-full" style="background: var(--bryk-accent)" />
+        <i class="size-2 rounded-full" style="background: var(--chart-actual)" />
         Fitness (CTL) · {{ fmt(progressPmc?.current?.ctl) }}
       </span>
       <span class="inline-flex items-center gap-1.5">
-        <i class="size-2 rounded-full" style="background: var(--bryk-warn)" />
+        <i class="size-2 rounded-full" style="background: var(--chart-alt)" />
         Fatigue (ATL) · {{ fmt(progressPmc?.current?.atl) }}
       </span>
       <span class="inline-flex items-center gap-1.5">

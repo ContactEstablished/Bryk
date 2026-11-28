@@ -29,7 +29,7 @@ const entries: LegendEntry[] = [
       </span>
       <!-- Unplanned: no dot, uses the same styling as the chip tag -->
       <span v-else class="flex items-center gap-1.5">
-        <span class="shrink-0 rounded-sm border border-border-strong px-1 font-mono text-[9px] uppercase">{{ entry.label }}</span>
+        <span class="shrink-0 rounded-sm border border-border-strong px-1 text-[11px]">{{ entry.label }}</span>
       </span>
     </template>
   </div>

@@ -15,7 +15,7 @@ const { error, formItemId } = useFormField()
     data-slot="form-label"
     :data-error="!!error"
     :class="cn(
-      'font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground data-[error=true]:text-destructive',
+      'text-[11px] font-medium text-muted-foreground data-[error=true]:text-destructive',
       props.class,
     )"
     :for="formItemId"

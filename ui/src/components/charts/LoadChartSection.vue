@@ -43,15 +43,15 @@ const toggleValue = computed(() => String(props.modelValue))
     <!-- Accessible legend (the SVG is aria-hidden). -->
     <div class="flex flex-wrap gap-4 font-mono text-[11px] text-muted-foreground">
       <span class="inline-flex items-center gap-1.5">
-        <i class="size-2 rounded-full" style="background: var(--bryk-accent-hi)" />
+        <i class="size-2 rounded-full" style="background: var(--chart-actual)" />
         Actual
       </span>
       <span class="inline-flex items-center gap-1.5">
-        <i class="size-2 rounded-full" style="background: var(--bryk-fg-3)" />
+        <i class="size-2 rounded-full" style="background: var(--chart-muted)" />
         Planned
       </span>
       <span class="inline-flex items-center gap-1.5">
-        <i class="size-2 rounded-full" style="background: var(--bryk-warn)" />
+        <i class="size-2 rounded-full" style="background: var(--chart-alt)" />
         4-wk avg
       </span>
     </div>

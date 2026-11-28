@@ -44,5 +44,26 @@ public class ActivityFileRepository(ApplicationDbContext db) : IActivityFileRepo
         }).ToList();
     }
 
+    public async Task<IReadOnlyList<ActivityFile>> GetCommittedByFileNamePrefixAsync(Guid athleteId, string fileNamePrefix, CancellationToken ct = default)
+    {
+        // Scalar projection, never Content (same reason as GetByParsedWorkoutIdsAsync).
+        var rows = await db.ActivityFiles
+            .AsNoTracking()
+            .Where(f => f.AthleteId == athleteId && f.ParsedWorkoutId != null && f.FileName.StartsWith(fileNamePrefix))
+            .Select(f => new { f.Id, f.FileName, f.Format, f.ByteSize, f.UploadedAt, f.ParsedWorkoutId })
+            .ToListAsync(ct);
+
+        return rows.Select(r => new ActivityFile
+        {
+            Id = r.Id,
+            AthleteId = athleteId,
+            FileName = r.FileName,
+            Format = r.Format,
+            ByteSize = r.ByteSize,
+            UploadedAt = r.UploadedAt,
+            ParsedWorkoutId = r.ParsedWorkoutId
+        }).ToList();
+    }
+
     public void Delete(ActivityFile file) => db.ActivityFiles.Remove(file);
 }

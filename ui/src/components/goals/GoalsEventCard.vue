@@ -39,7 +39,7 @@ const priorityClass: Record<EventPriority, string> = {
       <div class="flex items-center gap-2">
         <TypePill v-if="event.sport" :kind="sportToPillKind(event.sport)">{{ event.sport }}</TypePill>
         <span
-          class="inline-flex items-center rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em]"
+          class="inline-flex items-center rounded-full border px-2 py-1 text-[11px] font-medium"
           :class="priorityClass[event.priority]"
           :aria-label="`Priority ${event.priority}`"
         >

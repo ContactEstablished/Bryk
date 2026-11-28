@@ -108,6 +108,11 @@ namespace Bryk.Infrastructure.Migrations
                         .HasColumnType("decimal(4,1)")
                         .HasDefaultValue(0m);
 
+                    b.Property<int>("UnitSystem")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -137,6 +142,17 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal?>("CriticalPower")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("decimal(7,2)");
+
+                    b.Property<string>("CriticalPowerSource")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly?>("CriticalPowerUpdatedOn")
+                        .HasColumnType("date");
+
                     b.Property<string>("CustomZonesJson")
                         .HasColumnType("nvarchar(max)");
 
@@ -151,8 +167,22 @@ namespace Bryk.Infrastructure.Migrations
                         .HasPrecision(5, 1)
                         .HasColumnType("decimal(5,1)");
 
+                    b.Property<string>("Lt2Source")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly?>("Lt2UpdatedOn")
+                        .HasColumnType("date");
+
                     b.Property<int>("Sport")
                         .HasColumnType("int");
+
+                    b.Property<string>("ThresholdSource")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly?>("ThresholdUpdatedOn")
+                        .HasColumnType("date");
 
                     b.Property<decimal?>("ThresholdValue")
                         .HasPrecision(7, 2)
@@ -181,9 +211,9 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("LowerBound")
-                        .HasPrecision(7, 2)
-                        .HasColumnType("decimal(7,2)");
+                    b.Property<decimal>("LowerPct")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<int>("Metric")
                         .HasColumnType("int");
@@ -194,9 +224,9 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal?>("UpperBound")
-                        .HasPrecision(7, 2)
-                        .HasColumnType("decimal(7,2)");
+                    b.Property<decimal?>("UpperPct")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
 
                     b.Property<int>("ZoneNumber")
                         .HasColumnType("int");
@@ -217,6 +247,12 @@ namespace Bryk.Infrastructure.Migrations
 
                     b.Property<Guid>("AthleteId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("AvgHr")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CaloriesBurned")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -241,7 +277,13 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<int?>("SleepQuality")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SleepScore")
+                        .HasColumnType("int");
+
                     b.Property<int?>("Soreness")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Steps")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")

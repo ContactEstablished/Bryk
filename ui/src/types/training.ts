@@ -58,6 +58,8 @@ export interface WorkoutResponse {
   // Plan owning the linked planned workout — populated only on the single-workout detail read so the
   // detail view can reach GET .../structure; null on list reads and unlinked workouts (Task 13-1).
   trainingPlanId: string | null
+  // Title of the linked planned session; null/absent for unplanned workouts.
+  plannedTitle?: string | null
   sport: PlannedSport
   completedDate: string
   actualDurationSeconds: number | null

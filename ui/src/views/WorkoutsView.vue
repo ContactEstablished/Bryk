@@ -200,7 +200,7 @@ function onCancelled() {
               :class="
                 sport === opt.value
                   ? 'border-primary bg-primary-glow text-primary-hi'
-                  : 'border-border-strong bg-[#0d1015] text-subtle hover:border-[#3a4252] hover:text-foreground'
+                  : 'border-border-strong bg-surface-2 text-subtle hover:border-text-3 hover:text-foreground'
               "
               :aria-pressed="sport === opt.value"
               @click="selectSport(opt.value)"
@@ -255,6 +255,9 @@ function onCancelled() {
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
                     <TypePill :kind="sportToPillKind(w.sport)">{{ w.sport }}</TypePill>
+                    <span class="truncate text-sm font-medium text-foreground">
+                      {{ w.plannedTitle ?? `Unplanned ${w.sport.toLowerCase()}` }}
+                    </span>
                   </div>
                   <p class="mt-1 flex flex-wrap gap-x-3 font-mono text-[11px] text-muted-foreground">
                     <span v-if="w.actualDurationSeconds != null">{{ formatDuration(w.actualDurationSeconds) }}</span>
@@ -262,7 +265,7 @@ function onCancelled() {
                     <span v-if="w.avgHr != null" class="inline-flex items-center gap-1">
                       <Heart :size="10" />{{ w.avgHr }}
                     </span>
-                    <span v-if="w.effectiveLoad != null" class="text-primary-hi">{{ w.effectiveLoad }} TSS</span>
+                    <span v-if="w.effectiveLoad != null" class="text-primary-hi">{{ Math.round(w.effectiveLoad) }} TSS</span>
                     <span v-if="w.rpe != null">RPE {{ w.rpe }}</span>
                   </p>
                 </div>

@@ -29,7 +29,7 @@ const geometry = computed(() => buildLoadGeometry(props.weeks, props.optimalBand
         <stop offset="100%" stop-color="var(--bryk-accent-lo)" stop-opacity="0.8" />
       </linearGradient>
       <pattern :id="hatchId" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bryk-fg-3)" stroke-width="3" />
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--chart-muted)" stroke-width="3" />
       </pattern>
     </defs>
 
@@ -40,7 +40,7 @@ const geometry = computed(() => buildLoadGeometry(props.weeks, props.optimalBand
         :x2="LOAD_DIMS.width - LOAD_DIMS.padR"
         :y1="tick.y"
         :y2="tick.y"
-        stroke="var(--border)"
+        stroke="var(--chart-grid)"
         :stroke-dasharray="i === 0 ? '0' : '2 4'"
       />
       <text
@@ -96,7 +96,7 @@ const geometry = computed(() => buildLoadGeometry(props.weeks, props.optimalBand
         :y="bar.actualRect.y"
         :width="bar.actualRect.width"
         :height="bar.actualRect.height"
-        :fill="`url(#${fillId})`"
+        :fill="bar.valueLabel.isCurrent ? 'var(--brand)' : 'var(--chart-actual)'"
         rx="3"
       />
       <text
@@ -127,7 +127,7 @@ const geometry = computed(() => buildLoadGeometry(props.weeks, props.optimalBand
     <path
       :d="geometry.trendPath"
       fill="none"
-      stroke="var(--bryk-warn)"
+      stroke="var(--chart-alt)"
       stroke-width="2"
       stroke-dasharray="5 4"
       stroke-linecap="round"
@@ -139,7 +139,7 @@ const geometry = computed(() => buildLoadGeometry(props.weeks, props.optimalBand
       :cy="dot.y"
       r="3"
       fill="var(--background)"
-      stroke="var(--bryk-warn)"
+      stroke="var(--chart-alt)"
       stroke-width="1.5"
     />
   </svg>

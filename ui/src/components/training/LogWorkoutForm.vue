@@ -178,7 +178,7 @@ const isSubmitting = form.isSubmitting
 </script>
 
 <template>
-  <section class="rounded-[10px] border border-border bg-[#0e1218] p-4 space-y-4">
+  <section class="rounded-[10px] border border-border bg-surface-2 p-4 space-y-4">
     <div class="flex items-center justify-between">
       <h4 class="text-sm font-semibold">
         <template v-if="isEdit">Edit workout</template>
@@ -200,7 +200,7 @@ const isSubmitting = form.isSubmitting
             :class="
               sport === opt.value
                 ? 'border-primary bg-primary-glow text-primary-hi'
-                : 'border-border-strong bg-[#0d1015] text-subtle hover:border-[#3a4252] hover:text-foreground'
+                : 'border-border-strong bg-surface-2 text-subtle hover:border-text-3 hover:text-foreground'
             "
             :aria-pressed="sport === opt.value"
             @click="sport = opt.value"

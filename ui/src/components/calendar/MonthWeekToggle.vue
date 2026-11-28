@@ -10,7 +10,7 @@ defineEmits<{ 'update:modelValue': [value: 'month' | 'week'] }>()
   <div
     role="tablist"
     aria-label="Calendar view"
-    class="inline-flex gap-0.5 rounded-[10px] border border-border-strong bg-[#0d1015] p-0.5"
+    class="inline-flex gap-0.5 rounded-[10px] border border-border-strong bg-surface-2 p-0.5"
   >
     <button
       type="button"

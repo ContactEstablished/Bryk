@@ -24,6 +24,12 @@ public interface IActivityFileRepository
     /// </summary>
     Task<IReadOnlyList<ActivityFile>> GetByParsedWorkoutIdsAsync(Guid athleteId, IEnumerable<Guid> workoutIds, CancellationToken ct = default);
 
+    /// <summary>
+    /// The athlete's <b>committed</b> files whose name starts with <paramref name="fileNamePrefix"/> (e.g.
+    /// <c>garmin-</c> for device-synced imports). Scalar columns only, never <c>Content</c>. No-tracking.
+    /// </summary>
+    Task<IReadOnlyList<ActivityFile>> GetCommittedByFileNamePrefixAsync(Guid athleteId, string fileNamePrefix, CancellationToken ct = default);
+
     /// <summary>Stages an existing <see cref="ActivityFile"/> for deletion. Does NOT call SaveChanges.</summary>
     void Delete(ActivityFile file);
 }

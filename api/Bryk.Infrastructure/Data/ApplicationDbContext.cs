@@ -43,6 +43,7 @@ public class ApplicationDbContext : DbContext
             entity.Property(e => e.TypicalWeeklyHours).HasPrecision(4, 1);
             entity.Property(e => e.YearsTraining).HasDefaultValue(0);
             entity.Property(e => e.TypicalWeeklyHours).HasDefaultValue(0m);
+            entity.Property(e => e.UnitSystem).HasDefaultValue(UnitSystem.Metric);
 
             entity.HasMany(e => e.SportProfiles)
                 .WithOne(p => p.Athlete)
@@ -75,6 +76,10 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.ThresholdValue).HasPrecision(7, 2);
+            entity.Property(e => e.CriticalPower).HasPrecision(7, 2);
+            entity.Property(e => e.ThresholdSource).HasMaxLength(100);
+            entity.Property(e => e.Lt2Source).HasMaxLength(100);
+            entity.Property(e => e.CriticalPowerSource).HasMaxLength(100);
             entity.Property(e => e.Lt1).HasPrecision(5, 1);
             entity.Property(e => e.Lt2).HasPrecision(5, 1);
 
@@ -176,8 +181,8 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<AthleteSportZone>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.LowerBound).HasPrecision(7, 2);
-            entity.Property(e => e.UpperBound).HasPrecision(7, 2);
+            entity.Property(e => e.LowerPct).HasPrecision(9, 6);
+            entity.Property(e => e.UpperPct).HasPrecision(9, 6);
 
             // Denormalized AthleteId, no FK to Athlete (ADR-0004 §1). One override row per
             // athlete/sport/zone/metric.

@@ -47,7 +47,7 @@ const relativeDays = computed(() => {
     <div class="flex items-center gap-2">
       <TypePill>{{ typeLabel[goal.type] }}</TypePill>
       <span
-        class="ml-auto inline-flex items-center rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em]"
+        class="ml-auto inline-flex items-center rounded-full border px-2 py-1 text-[11px] font-medium"
         :class="statusClass[goal.status]"
       >
         {{ statusLabel[goal.status] }}

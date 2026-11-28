@@ -85,7 +85,7 @@ const provenanceParts = computed(() => {
         <div class="flex items-center gap-2">
           <h2 class="text-[15px] font-semibold tracking-[-0.02em] text-foreground">Time in Zone</h2>
           <span
-            class="rounded border border-border px-1.5 py-px font-mono text-[9px] uppercase tracking-[0.08em]"
+            class="rounded border border-border px-1.5 py-px text-[11px] font-medium"
             :class="provenance === 'samples' ? 'text-primary-hi' : 'text-warn'"
           >
             {{ provenance }}

@@ -50,7 +50,7 @@ const weekCells = computed(() => {
       <div
         v-for="day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']"
         :key="day"
-        class="px-1 pb-1.5 pt-1 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-faint"
+        class="px-1 pb-1.5 pt-1 text-center text-[11px] font-medium text-faint"
       >
         {{ day }}
       </div>

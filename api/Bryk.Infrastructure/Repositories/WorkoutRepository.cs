@@ -12,6 +12,7 @@ public class WorkoutRepository(ApplicationDbContext db) : IWorkoutRepository
         return await db.Workouts
             .AsNoTracking()
             .Include(w => w.StepResults.OrderBy(r => r.OrderIndex))
+            .Include(w => w.PlannedWorkout)
             .FirstOrDefaultAsync(w => w.Id == id, ct);
     }
 
@@ -40,6 +41,7 @@ public class WorkoutRepository(ApplicationDbContext db) : IWorkoutRepository
         if (sport is { } s) query = query.Where(w => w.Sport == s);
 
         return await query
+            .Include(w => w.PlannedWorkout)
             .OrderByDescending(w => w.CompletedDate)
             .ThenByDescending(w => w.CreatedAt)
             .Skip(skip)

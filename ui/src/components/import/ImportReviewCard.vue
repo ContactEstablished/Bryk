@@ -48,7 +48,7 @@ async function onDiscard() {
     <header class="flex flex-wrap items-center gap-2">
       <h2 class="text-[15px] font-semibold tracking-[-0.02em] text-foreground">Review import</h2>
       <span
-        class="rounded border border-border px-1.5 py-px font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground"
+        class="rounded border border-border px-1.5 py-px text-[11px] font-medium text-muted-foreground"
       >
         {{ preview.format }}
       </span>

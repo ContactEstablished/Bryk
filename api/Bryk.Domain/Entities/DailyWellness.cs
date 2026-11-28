@@ -26,6 +26,13 @@ public class DailyWellness : IAuditable
     public int? HrvMs { get; set; }
     public string? Notes { get; set; }
 
+    // Device vitals (watch/ring sync, or the demo seed): never part of the manual entry, so a manual PUT
+    // leaves them as they are.
+    public int? SleepScore { get; set; }
+    public int? Steps { get; set; }
+    public int? CaloriesBurned { get; set; }
+    public int? AvgHr { get; set; }
+
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 }
