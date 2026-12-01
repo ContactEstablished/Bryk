@@ -37,6 +37,16 @@ public class GarminPythonBridge(IConfiguration config, IHostEnvironment env) : I
         return new GarminStatus(doc?.Connected ?? false, doc?.DisplayName, doc?.Error);
     }
 
+    public async Task DisconnectAsync(CancellationToken ct = default)
+    {
+        if (!File.Exists(PythonPath) || !File.Exists(ScriptPath))
+            throw new InvalidOperationException("Garmin bridge not installed.");
+
+        var (exit, stdout, _) = await RunAsync(["logout"], TimeSpan.FromSeconds(30), ct);
+        if (exit != 0 || JsonSerializer.Deserialize<StatusDto>(stdout, Json) is not { Connected: false })
+            throw new InvalidOperationException("Garmin disconnect failed.");
+    }
+
     public async Task<GarminFetchResult> FetchAsync(int days, string outputDirectory, CancellationToken ct = default)
     {
         var (exit, stdout, stderr) = await RunAsync(

@@ -125,6 +125,7 @@ public class ConnectionsServiceTests : IDisposable
         public List<GarminFetchedActivity> Activities { get; init; } = [];
         public string? FetchError { get; init; }
 
+        public Task DisconnectAsync(CancellationToken ct = default) => Task.CompletedTask;
         public Task<GarminStatus> GetStatusAsync(CancellationToken ct = default) => Task.FromResult(Status);
 
         public Task<GarminFetchResult> FetchAsync(int days, string outputDirectory, CancellationToken ct = default) =>

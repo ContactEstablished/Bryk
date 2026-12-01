@@ -3,16 +3,14 @@ import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   CheckCircle2,
-  Link2,
-  Loader2,
-  RefreshCw,
   Terminal,
-  Unlink,
 } from "lucide-vue-next";
+import ConnectionActions from "@/components/connections/ConnectionActions.vue";
 import AppShell from "@/components/layout/AppShell.vue";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/services/api";
 import {
+  disconnectGarmin,
   disconnectWhoop,
   getConnections,
   getWhoopStatus,
@@ -30,6 +28,8 @@ import type {
 const providers = ref<ConnectionProvider[] | null>(null);
 const loadError = ref<string | null>(null);
 const syncing = ref(false);
+const garminDisconnecting = ref(false);
+const stakeholderDemo = import.meta.env.VITE_STAKEHOLDER_DEMO === "true";
 const syncResult = ref<ConnectionSyncResponse | null>(null);
 const syncError = ref<string | null>(null);
 const showSetup = ref(false);
@@ -170,6 +170,22 @@ async function onWhoopDisconnect() {
 
 function fmt(n: number | null, digits = 0, unit = ""): string {
   return n === null ? "–" : `${n.toFixed(digits)}${unit}`;
+}
+
+async function onGarminDisconnect() {
+  if (garminDisconnecting.value || syncing.value) return;
+  garminDisconnecting.value = true;
+  syncError.value = null;
+  try {
+    await disconnectGarmin();
+    syncResult.value = null;
+    showSetup.value = false;
+    await load();
+  } catch {
+    syncError.value = "Could not disconnect Garmin.";
+  } finally {
+    garminDisconnecting.value = false;
+  }
 }
 
 async function onSync() {
@@ -320,70 +336,27 @@ onMounted(() => {
                 >
               </div>
             </div>
-            <div
+            <ConnectionActions
               v-if="p.key === 'whoop'"
-              class="flex min-w-32 shrink-0 flex-col gap-2"
-            >
-              <Button
-                v-if="whoop?.connected"
-                type="button"
-                size="lg"
-                variant="destructive"
-                class="rounded-lg border-destructive/40 px-3.5 font-semibold"
-                :disabled="whoopSyncing || whoopDisconnecting"
-                data-testid="whoop-disconnect"
-                @click="onWhoopDisconnect"
-              >
-                <Loader2 v-if="whoopDisconnecting" :size="14" class="animate-spin" />
-                <Unlink v-else :size="14" />
-                {{ whoopDisconnecting ? "Disconnecting…" : "Disconnect" }}
-              </Button>
-              <Button
-                v-else
-                type="button"
-                size="lg"
-                variant="secondary"
-                class="rounded-lg bg-brand px-3.5 font-semibold text-brand-ink hover:bg-brand hover:brightness-110"
-                :disabled="!whoop?.configured"
-                data-testid="whoop-connect"
-                @click="connectWhoop"
-              >
-                <Link2 :size="14" /> Connect
-              </Button>
-              <Button
-                v-if="whoop?.connected"
-                type="button"
-                variant="outline"
-                :disabled="whoopSyncing || whoopDisconnecting"
-                data-testid="whoop-sync"
-                @click="onWhoopSync"
-              >
-                <Loader2 v-if="whoopSyncing" :size="14" class="animate-spin" />
-                <RefreshCw v-else :size="14" />
-                {{ whoopSyncing ? "Syncing…" : "Sync last 7 days" }}
-              </Button>
-            </div>
-            <div v-else class="flex shrink-0 flex-col items-end gap-2">
-              <Button
-                v-if="p.status === 'connected'"
-                type="button"
-                size="sm"
-                :disabled="syncing"
-                @click="onSync"
-              >
-                <Loader2 v-if="syncing" :size="14" class="animate-spin" />
-                <RefreshCw v-else :size="14" />
-                {{ syncing ? "Syncing…" : "Sync last 7 days" }}
-              </Button>
-              <Button
-                v-else
-                type="button"
-                size="sm"
-                @click="showSetup = !showSetup"
-              >
-                <Link2 :size="14" /> Connect
-              </Button>
-            </div>
+              provider="whoop"
+              :connected="!!whoop?.connected"
+              :connect-disabled="!whoop?.configured"
+              :syncing="whoopSyncing"
+              :disconnecting="whoopDisconnecting"
+              @connect="connectWhoop"
+              @disconnect="onWhoopDisconnect"
+              @sync="onWhoopSync"
+            />
+            <ConnectionActions
+              v-else-if="p.key === 'garmin'"
+              provider="garmin"
+              :connected="p.status === 'connected'"
+              :syncing="syncing"
+              :disconnecting="garminDisconnecting"
+              @connect="showSetup = !showSetup"
+              @disconnect="onGarminDisconnect"
+              @sync="onSync"
+            />
           </div>
 
           <!-- One-time sign-in instructions (demo bridge; official OAuth replaces this) -->
@@ -394,23 +367,28 @@ onMounted(() => {
             <p class="flex items-center gap-2 font-medium">
               <Terminal :size="14" /> One-time Garmin sign-in
             </p>
-            <p class="mt-1 text-muted-foreground">
-              Run this on the server and sign in with your Garmin account. Your
-              password goes to Garmin only; Bryk keeps just the access token
-              Garmin issues.
+            <p v-if="stakeholderDemo" class="mt-1 text-muted-foreground">
+              Garmin uses a server-side sign-in. Browser sign-in is unavailable on this DEV site.
             </p>
-            <pre
-              class="mt-2 overflow-x-auto rounded-md bg-background p-3 font-mono text-[12px]"
-            >
-pwsh scripts/garmin/Connect-Garmin.ps1</pre>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              class="mt-3"
-              @click="load"
-              >I've signed in</Button
-            >
+            <template v-else>
+              <p class="mt-1 text-muted-foreground">
+                Run this on the server and sign in with your Garmin account. Your
+                password goes to Garmin only; Bryk keeps just the access token
+                Garmin issues.
+              </p>
+              <pre
+                class="mt-2 overflow-x-auto rounded-md bg-background p-3 font-mono text-[12px]"
+              >
+  pwsh scripts/garmin/Connect-Garmin.ps1</pre>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                class="mt-3"
+                @click="load"
+                >I've signed in</Button
+              >
+            </template>
           </div>
 
           <p

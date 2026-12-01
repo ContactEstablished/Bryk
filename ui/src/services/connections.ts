@@ -19,6 +19,10 @@ export async function syncGarmin(days = 7): Promise<ConnectionSyncResponse> {
   return result
 }
 
+export async function disconnectGarmin(): Promise<void> {
+  await apiFetch<void>('/connections/garmin', { method: 'DELETE' })
+}
+
 // ---- WHOOP (OAuth; the API holds the tokens) ----
 
 const API_BASE: string = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'

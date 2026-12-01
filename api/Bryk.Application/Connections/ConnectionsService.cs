@@ -34,6 +34,8 @@ public class ConnectionsService(
         new() { Key = "oura", Name = "Oura", Category = "Recovery", Description = "Ring-based sleep, readiness and HRV.", DataTypes = ["Sleep", "HRV", "Readiness"] },
     ];
 
+    public Task DisconnectGarminAsync(CancellationToken ct = default) => garmin.DisconnectAsync(ct);
+
     public async Task<ConnectionsResponse> GetAsync(CancellationToken ct = default)
     {
         var athleteId = currentUser.GetCurrentAthleteId();

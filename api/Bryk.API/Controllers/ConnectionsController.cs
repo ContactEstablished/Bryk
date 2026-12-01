@@ -9,6 +9,13 @@ namespace Bryk.API.Controllers;
 [Route("api/v{version:apiVersion}/[controller]")]
 public class ConnectionsController(IConnectionsService connections) : ControllerBase
 {
+    [HttpDelete("garmin")]
+    public async Task<IActionResult> DisconnectGarminAsync(CancellationToken cancellationToken)
+    {
+        await connections.DisconnectGarminAsync(cancellationToken);
+        return NoContent();
+    }
+
     /// <summary>Device / platform catalogue with live status for the providers Bryk can already sync (Garmin).</summary>
     [HttpGet]
     public async Task<IActionResult> GetAsync(CancellationToken cancellationToken)

@@ -20,7 +20,6 @@ import getpass
 import io
 import json
 import os
-import shutil
 import sys
 import zipfile
 from datetime import date, timedelta
@@ -37,7 +36,7 @@ def _emit(payload: dict) -> None:
 def _client():
     from garminconnect import Garmin
 
-    if not TOKEN_DIR.exists() or not any(TOKEN_DIR.iterdir()):
+    if not (TOKEN_DIR / "garmin_tokens.json").is_file():
         return None
     api = Garmin()
     api.login(str(TOKEN_DIR))
@@ -119,8 +118,8 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
 
 def cmd_logout(_: argparse.Namespace) -> int:
-    if TOKEN_DIR.exists():
-        shutil.rmtree(TOKEN_DIR)
+    for name in ("garmin_tokens.json", "oauth1_token.json", "oauth2_token.json"):
+        (TOKEN_DIR / name).unlink(missing_ok=True)
     _emit({"connected": False})
     return 0
 

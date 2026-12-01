@@ -45,7 +45,8 @@ public static class StakeholderDemo
                 || (HttpMethods.IsDelete(request.Method) && path.Equals(whoop));
             var sameOrigin = whoopOrigin != null && string.Equals(request.Headers.Origin.ToString(), whoopOrigin,
                 StringComparison.OrdinalIgnoreCase);
-            if (read ? oauth && !enableWhoop : !(enableWhoop && whoopWrite && sameOrigin))
+            var garminDisconnect = HttpMethods.IsDelete(request.Method) && path.Equals("/api/v1/connections/garmin");
+            if (read ? oauth && !enableWhoop : !(sameOrigin && (garminDisconnect || (enableWhoop && whoopWrite))))
             {
                 ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return;

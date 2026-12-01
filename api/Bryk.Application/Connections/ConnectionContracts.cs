@@ -64,6 +64,7 @@ public record GarminFetchResult(DateOnly From, DateOnly To, IReadOnlyList<Garmin
 
 public interface IGarminBridge
 {
+    Task DisconnectAsync(CancellationToken ct = default);
     Task<GarminStatus> GetStatusAsync(CancellationToken ct = default);
 
     /// <summary>Downloads the original .fit of each activity in the last <paramref name="days"/> days into <paramref name="outputDirectory"/>.</summary>
@@ -72,6 +73,7 @@ public interface IGarminBridge
 
 public interface IConnectionsService
 {
+    Task DisconnectGarminAsync(CancellationToken ct = default);
     Task<ConnectionsResponse> GetAsync(CancellationToken ct = default);
 
     /// <summary>
