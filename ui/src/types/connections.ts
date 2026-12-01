@@ -37,3 +37,37 @@ export interface ConnectionSyncResponse {
   failed: number
   activities: SyncedActivity[]
 }
+
+// ---- WHOOP (GET /connections/whoop/status, POST /connections/whoop/sync) ----
+
+export interface WhoopStatus {
+  configured: boolean
+  connected: boolean
+  accountName: string | null
+  scope: string | null
+  accessTokenExpiresAtUtc: string | null
+  statusMessage: string | null
+}
+
+export interface WhoopImportedDay {
+  date: string
+  recoveryScore: number | null
+  dayStrain: number | null
+  restingHr: number | null
+  hrvMs: number | null
+  sleepHours: number | null
+  sleepScore: number | null
+  caloriesBurned: number | null
+  avgHr: number | null
+}
+
+export interface WhoopSyncResponse {
+  from: string
+  to: string
+  accountName: string | null
+  daysUpdated: number
+  workoutsImported: number
+  workoutsSkipped: number
+  days: WhoopImportedDay[]
+  workouts: SyncedActivity[]
+}

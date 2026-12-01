@@ -1,19 +1,30 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import {
   CheckCircle2,
   Link2,
   Loader2,
   RefreshCw,
   Terminal,
+  Unlink,
 } from "lucide-vue-next";
 import AppShell from "@/components/layout/AppShell.vue";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/services/api";
-import { getConnections, syncGarmin } from "@/services/connections";
+import {
+  disconnectWhoop,
+  getConnections,
+  getWhoopStatus,
+  syncGarmin,
+  syncWhoop,
+  whoopAuthorizeUrl,
+} from "@/services/connections";
 import type {
   ConnectionProvider,
   ConnectionSyncResponse,
+  WhoopStatus,
+  WhoopSyncResponse,
 } from "@/types/connections";
 
 const providers = ref<ConnectionProvider[] | null>(null);
@@ -22,6 +33,21 @@ const syncing = ref(false);
 const syncResult = ref<ConnectionSyncResponse | null>(null);
 const syncError = ref<string | null>(null);
 const showSetup = ref(false);
+
+// WHOOP: real OAuth. Its card status comes from the API's WHOOP endpoints, not the catalogue.
+const route = useRoute();
+const router = useRouter();
+const whoop = ref<WhoopStatus | null>(null);
+const whoopSyncing = ref(false);
+const whoopResult = ref<WhoopSyncResponse | null>(null);
+const whoopError = ref<string | null>(null);
+const whoopNotice = ref<{ ok: boolean; text: string } | null>(null);
+
+const whoopReasons: Record<string, string> = {
+  access_denied: "You declined access on WHOOP's screen.",
+  invalid_state: "The sign-in link expired. Try Connect again.",
+  token_exchange_failed: "WHOOP didn't accept the sign-in. Try Connect again.",
+};
 
 // Brand tiles: the company's own icon from /public/brands, with a monogram fallback if it fails to load.
 const brand: Record<
@@ -65,7 +91,9 @@ function onLogoError(key: string) {
 }
 
 const live = computed(
-  () => providers.value?.filter((p) => p.status !== "coming_soon") ?? [],
+  () => (providers.value ?? [])
+    .filter((p) => p.status !== "coming_soon")
+    .sort((a, b) => Number(b.key === "whoop") - Number(a.key === "whoop")),
 );
 const soon = computed(
   () => providers.value?.filter((p) => p.status === "coming_soon") ?? [],
@@ -74,11 +102,68 @@ const soon = computed(
 async function load() {
   loadError.value = null;
   try {
-    providers.value = (await getConnections()).providers;
+    const [list, status] = await Promise.all([
+      getConnections(),
+      getWhoopStatus().catch(() => null),
+    ]);
+    whoop.value = status;
+    providers.value = list.providers.map((p) =>
+      p.key === "whoop" && status ? withWhoop(p, status) : p,
+    );
   } catch {
     loadError.value = "Could not load connections.";
     providers.value = [];
   }
+}
+
+function withWhoop(p: ConnectionProvider, s: WhoopStatus): ConnectionProvider {
+  return {
+    ...p,
+    description:
+      "Recovery, HRV, resting heart rate, sleep and strain feed your Daily Vitals; WHOOP-tracked workouts land on your calendar.",
+    dataTypes: ["Recovery", "HRV", "Resting HR", "Sleep", "Calories", "Workouts"],
+    status: s.connected ? "connected" : "available",
+    accountName: s.accountName,
+    statusMessage: s.configured
+      ? s.statusMessage
+      : "WHOOP app keys aren't set on the API yet (Whoop:ClientId / ClientSecret / RedirectUri).",
+  };
+}
+
+function connectWhoop() {
+  window.location.href = whoopAuthorizeUrl;
+}
+
+async function onWhoopSync() {
+  whoopSyncing.value = true;
+  whoopError.value = null;
+  whoopResult.value = null;
+  try {
+    whoopResult.value = await syncWhoop(7);
+    await load();
+  } catch (err) {
+    whoopError.value =
+      err instanceof ApiError && err.status === 409
+        ? "WHOOP is not connected. Click Connect to sign in."
+        : "Sync failed. WHOOP may be unreachable; try again in a minute.";
+  } finally {
+    whoopSyncing.value = false;
+  }
+}
+
+async function onWhoopDisconnect() {
+  whoopError.value = null;
+  whoopResult.value = null;
+  try {
+    await disconnectWhoop();
+  } catch {
+    whoopError.value = "Could not disconnect WHOOP.";
+  }
+  await load();
+}
+
+function fmt(n: number | null, digits = 0, unit = ""): string {
+  return n === null ? "–" : `${n.toFixed(digits)}${unit}`;
 }
 
 async function onSync() {
@@ -123,6 +208,20 @@ function when(local: string | null): string {
 }
 
 onMounted(load);
+// Back from WHOOP's consent screen: /connections?whoop=connected | error&reason=…
+onMounted(() => {
+  const flag = route.query.whoop;
+  if (flag === "connected") {
+    whoopNotice.value = { ok: true, text: "WHOOP connected. Pull your last 7 days with Sync." };
+  } else if (flag === "error") {
+    const reason = String(route.query.reason ?? "");
+    whoopNotice.value = {
+      ok: false,
+      text: whoopReasons[reason] ?? `WHOOP connection failed (${reason || "unknown"}).`,
+    };
+  }
+  if (flag) router.replace({ query: {} });
+});
 </script>
 
 <template>
@@ -133,6 +232,18 @@ onMounted(load);
     <div class="mx-auto w-full max-w-5xl space-y-8">
       <p v-if="!providers" class="text-sm text-muted-foreground">Loading…</p>
       <p v-if="loadError" class="text-sm text-bad">{{ loadError }}</p>
+      <p
+        v-if="whoopNotice"
+        class="rounded-lg border px-4 py-3 text-sm"
+        :class="
+          whoopNotice.ok
+            ? 'border-good/40 bg-good/10 text-good'
+            : 'border-bad/40 bg-bad/10 text-bad'
+        "
+        data-testid="whoop-notice"
+      >
+        {{ whoopNotice.text }}
+      </p>
 
       <!-- Live integrations -->
       <section v-if="live.length" class="space-y-3">
@@ -178,7 +289,18 @@ onMounted(load);
               <p class="mt-1 text-sm text-muted-foreground">
                 {{ p.description }}
               </p>
-              <p class="mt-2 font-mono text-[11px] text-muted-foreground">
+              <p
+                v-if="p.key === 'whoop'"
+                class="mt-2 font-mono text-[11px] text-muted-foreground"
+              >
+                <template v-if="p.accountName">{{ p.accountName }} · </template>
+                {{
+                  p.status === "connected"
+                    ? "signed in with WHOOP"
+                    : "sign in with your WHOOP account"
+                }}
+              </p>
+              <p v-else class="mt-2 font-mono text-[11px] text-muted-foreground">
                 <template v-if="p.accountName">{{ p.accountName }} · </template>
                 {{ p.importedActivities }} activities imported · last sync
                 {{ relative(p.lastSyncedAtUtc) }}
@@ -192,7 +314,45 @@ onMounted(load);
                 >
               </div>
             </div>
-            <div class="flex shrink-0 flex-col items-end gap-2">
+            <div
+              v-if="p.key === 'whoop'"
+              class="flex shrink-0 flex-col items-end gap-2"
+            >
+              <template v-if="p.status === 'connected'">
+                <Button
+                  type="button"
+                  size="sm"
+                  :disabled="whoopSyncing"
+                  data-testid="whoop-sync"
+                  @click="onWhoopSync"
+                >
+                  <Loader2 v-if="whoopSyncing" :size="14" class="animate-spin" />
+                  <RefreshCw v-else :size="14" />
+                  {{ whoopSyncing ? "Syncing…" : "Sync last 7 days" }}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  :disabled="whoopSyncing"
+                  data-testid="whoop-disconnect"
+                  @click="onWhoopDisconnect"
+                >
+                  <Unlink :size="14" /> Disconnect
+                </Button>
+              </template>
+              <Button
+                v-else
+                type="button"
+                size="sm"
+                :disabled="!whoop?.configured"
+                data-testid="whoop-connect"
+                @click="connectWhoop"
+              >
+                <Link2 :size="14" /> Connect
+              </Button>
+            </div>
+            <div v-else class="flex shrink-0 flex-col items-end gap-2">
               <Button
                 v-if="p.status === 'connected'"
                 type="button"
@@ -217,7 +377,7 @@ onMounted(load);
 
           <!-- One-time sign-in instructions (demo bridge; official OAuth replaces this) -->
           <div
-            v-if="p.status !== 'connected' && showSetup"
+            v-if="p.key === 'garmin' && p.status !== 'connected' && showSetup"
             class="mt-4 rounded-lg border border-border-strong bg-raised p-4 text-sm"
           >
             <p class="flex items-center gap-2 font-medium">
@@ -248,10 +408,85 @@ pwsh scripts/garmin/Connect-Garmin.ps1</pre>
           >
             {{ p.statusMessage }}
           </p>
-          <p v-if="syncError" class="mt-3 text-sm text-bad">{{ syncError }}</p>
+          <p v-if="p.key === 'garmin' && syncError" class="mt-3 text-sm text-bad">
+            {{ syncError }}
+          </p>
+          <p v-if="p.key === 'whoop' && whoopError" class="mt-3 text-sm text-bad">
+            {{ whoopError }}
+          </p>
+
+          <!-- WHOOP sync result -->
+          <div
+            v-if="p.key === 'whoop' && whoopResult"
+            class="mt-4 border-t border-border pt-4"
+            data-testid="whoop-result"
+          >
+            <p class="text-sm">
+              <span class="font-semibold text-good"
+                >{{ whoopResult.daysUpdated }} days of vitals updated</span
+              >
+              <span class="text-muted-foreground">
+                · {{ whoopResult.workoutsImported }} workouts imported ·
+                {{ whoopResult.workoutsSkipped }} skipped</span
+              >
+            </p>
+            <table
+              v-if="whoopResult.days.length"
+              class="mt-3 w-full font-mono text-[11px]"
+            >
+              <thead class="text-left text-muted-foreground">
+                <tr>
+                  <th class="py-1 font-normal">Day</th>
+                  <th class="font-normal">Recovery</th>
+                  <th class="font-normal">HRV</th>
+                  <th class="font-normal">RHR</th>
+                  <th class="font-normal">Sleep</th>
+                  <th class="font-normal">Strain</th>
+                  <th class="font-normal">kcal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="d in whoopResult.days" :key="d.date">
+                  <td class="py-0.5 text-muted-foreground">{{ d.date }}</td>
+                  <td>{{ fmt(d.recoveryScore, 0, "%") }}</td>
+                  <td>{{ fmt(d.hrvMs, 0, " ms") }}</td>
+                  <td>{{ fmt(d.restingHr) }}</td>
+                  <td>{{ fmt(d.sleepHours, 1, " h") }}</td>
+                  <td>{{ fmt(d.dayStrain, 1) }}</td>
+                  <td>{{ fmt(d.caloriesBurned) }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <ul v-if="whoopResult.workouts.length" class="mt-3 space-y-1">
+              <li
+                v-for="a in whoopResult.workouts"
+                :key="a.externalId"
+                class="flex items-center gap-3 font-mono text-[11px]"
+              >
+                <span class="w-24 shrink-0 text-muted-foreground">{{
+                  when(a.startTimeLocal)
+                }}</span>
+                <span class="min-w-0 flex-1 truncate capitalize text-foreground">{{
+                  a.name ?? a.type
+                }}</span>
+                <RouterLink
+                  v-if="a.workoutId"
+                  :to="`/workouts/${a.workoutId}`"
+                  class="shrink-0 text-primary-hi hover:underline"
+                  >{{ a.message }}</RouterLink
+                >
+                <span v-else class="shrink-0 text-muted-foreground">{{
+                  a.message
+                }}</span>
+              </li>
+            </ul>
+          </div>
 
           <!-- Sync result -->
-          <div v-if="syncResult" class="mt-4 border-t border-border pt-4">
+          <div
+            v-if="p.key === 'garmin' && syncResult"
+            class="mt-4 border-t border-border pt-4"
+          >
             <p class="text-sm">
               <span class="font-semibold text-good"
                 >{{ syncResult.imported }} imported</span
