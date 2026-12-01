@@ -39,6 +39,7 @@ const route = useRoute();
 const router = useRouter();
 const whoop = ref<WhoopStatus | null>(null);
 const whoopSyncing = ref(false);
+const whoopDisconnecting = ref(false);
 const whoopResult = ref<WhoopSyncResponse | null>(null);
 const whoopError = ref<string | null>(null);
 const whoopNotice = ref<{ ok: boolean; text: string } | null>(null);
@@ -152,14 +153,19 @@ async function onWhoopSync() {
 }
 
 async function onWhoopDisconnect() {
+  if (whoopDisconnecting.value || whoopSyncing.value) return;
+  whoopDisconnecting.value = true;
   whoopError.value = null;
-  whoopResult.value = null;
   try {
     await disconnectWhoop();
+    whoopResult.value = null;
+    whoopNotice.value = null;
+    await load();
   } catch {
     whoopError.value = "Could not disconnect WHOOP.";
+  } finally {
+    whoopDisconnecting.value = false;
   }
-  await load();
 }
 
 function fmt(n: number | null, digits = 0, unit = ""): string {
@@ -316,40 +322,45 @@ onMounted(() => {
             </div>
             <div
               v-if="p.key === 'whoop'"
-              class="flex shrink-0 flex-col items-end gap-2"
+              class="flex min-w-32 shrink-0 flex-col gap-2"
             >
-              <template v-if="p.status === 'connected'">
-                <Button
-                  type="button"
-                  size="sm"
-                  :disabled="whoopSyncing"
-                  data-testid="whoop-sync"
-                  @click="onWhoopSync"
-                >
-                  <Loader2 v-if="whoopSyncing" :size="14" class="animate-spin" />
-                  <RefreshCw v-else :size="14" />
-                  {{ whoopSyncing ? "Syncing…" : "Sync last 7 days" }}
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  :disabled="whoopSyncing"
-                  data-testid="whoop-disconnect"
-                  @click="onWhoopDisconnect"
-                >
-                  <Unlink :size="14" /> Disconnect
-                </Button>
-              </template>
+              <Button
+                v-if="whoop?.connected"
+                type="button"
+                size="lg"
+                variant="destructive"
+                class="rounded-lg border-destructive/40 px-3.5 font-semibold"
+                :disabled="whoopSyncing || whoopDisconnecting"
+                data-testid="whoop-disconnect"
+                @click="onWhoopDisconnect"
+              >
+                <Loader2 v-if="whoopDisconnecting" :size="14" class="animate-spin" />
+                <Unlink v-else :size="14" />
+                {{ whoopDisconnecting ? "Disconnecting…" : "Disconnect" }}
+              </Button>
               <Button
                 v-else
                 type="button"
-                size="sm"
+                size="lg"
+                variant="secondary"
+                class="rounded-lg bg-brand px-3.5 font-semibold text-brand-ink hover:bg-brand hover:brightness-110"
                 :disabled="!whoop?.configured"
                 data-testid="whoop-connect"
                 @click="connectWhoop"
               >
                 <Link2 :size="14" /> Connect
+              </Button>
+              <Button
+                v-if="whoop?.connected"
+                type="button"
+                variant="outline"
+                :disabled="whoopSyncing || whoopDisconnecting"
+                data-testid="whoop-sync"
+                @click="onWhoopSync"
+              >
+                <Loader2 v-if="whoopSyncing" :size="14" class="animate-spin" />
+                <RefreshCw v-else :size="14" />
+                {{ whoopSyncing ? "Syncing…" : "Sync last 7 days" }}
               </Button>
             </div>
             <div v-else class="flex shrink-0 flex-col items-end gap-2">
