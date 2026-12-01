@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 
+const stakeholderDemo = import.meta.env.VITE_STAKEHOLDER_DEMO === 'true'
+
 defineProps<{
   title: string
   subtitle?: string
@@ -25,6 +27,7 @@ defineProps<{
 
       <!-- pb-24 keeps content clear of the fixed mobile tab bar. -->
       <div class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 p-4 pb-24 md:p-8">
+        <p v-if="stakeholderDemo" class="text-xs text-muted-foreground">Stakeholder preview · Sample training data</p>
         <slot />
       </div>
     </main>
