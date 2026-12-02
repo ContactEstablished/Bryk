@@ -3,7 +3,7 @@ import { Link2, Loader2, RefreshCw, Unlink } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 
 defineProps<{
-  provider: 'whoop' | 'garmin'
+  provider: 'whoop' | 'garmin' | 'concept2'
   connected: boolean
   connectDisabled?: boolean
   syncing: boolean

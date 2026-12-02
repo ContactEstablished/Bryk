@@ -1,4 +1,5 @@
 import { apiFetch } from '@/services/api'
+import { isoDate } from '@/lib/calendar'
 import type {
   ConnectionsResponse,
   ConnectionSyncResponse,
@@ -29,6 +30,20 @@ const API_BASE: string = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'
 
 /** Full-page navigation: the API redirects to WHOOP's consent screen, then back to /connections?whoop=… */
 export const whoopAuthorizeUrl = `${API_BASE}/connections/whoop/authorize`
+export const concept2AuthorizeUrl = `${API_BASE}/connections/concept2/authorize`
+export interface Concept2Status { configured: boolean; connected: boolean }
+
+export function getConcept2Status() {
+  return apiFetch<Concept2Status>('/connections/concept2/status')
+}
+
+export function syncConcept2() {
+  return apiFetch<ConnectionSyncResponse>(`/connections/concept2/sync?today=${isoDate(new Date())}`, { method: 'POST' })
+}
+
+export function disconnectConcept2() {
+  return apiFetch<void>('/connections/concept2', { method: 'DELETE' })
+}
 
 export async function getWhoopStatus(): Promise<WhoopStatus> {
   const result = await apiFetch<WhoopStatus>('/connections/whoop/status')

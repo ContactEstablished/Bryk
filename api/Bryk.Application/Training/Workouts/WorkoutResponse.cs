@@ -18,6 +18,7 @@ public class WorkoutResponse
     public int? ActualDistanceMeters { get; set; }
     public int? AvgHr { get; set; }
     public int? MaxHr { get; set; }
+    public decimal? WhoopWorkoutStrain { get; set; }
     public decimal? ComputedLoad { get; set; }
     public decimal? LoadOverride { get; set; }
     public decimal? EffectiveLoad { get; set; }

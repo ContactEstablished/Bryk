@@ -79,9 +79,8 @@ public class FitActivityParser : IActivityFileParser
 
         var sport = ResolveSport(session, power);
 
-        // Pass 2 — per-sample pace (Run/Swim only), from the cumulative-distance delta to the previous
-        // sample, exactly as the TCX parser derives it (seconds per km run, per 100 m swim).
-        var paceUnit = sport switch { DomainSport.Run => 1000d, DomainSport.Swim => 100d, _ => 0d };
+        // Seconds per kilometre on foot or per 100 metres in the pool.
+        var paceUnit = sport switch { DomainSport.Run or DomainSport.Walking => 1000d, DomainSport.Swim => 100d, _ => 0d };
         var samples = new List<ActivitySample>(withTimestamp.Count);
 
         for (var i = 0; i < withTimestamp.Count; i++)
@@ -123,11 +122,17 @@ public class FitActivityParser : IActivityFileParser
             sport, startTimeUtc, durationSeconds, distanceMeters, avgHr, maxHr, avgPower, avgPace, samples));
     }
 
-    // Session message's sport maps Cycling/Running/Swimming to Bike/Run/Swim; anything else, or no
-    // session message at all, falls through to Task 19-2's shared chain: power present -> Bike, else
-    // Run. Deliberately no case for a multisport/triathlon file - see the class-level LIMITATION comment.
+    // Garmin distinguishes disciplines such as yoga and Pilates using the session's sub-sport.
     private static DomainSport ResolveSport(SessionMesg? session, int?[] power)
     {
+        switch (session?.GetSubSport())
+        {
+            case SubSport.Yoga: return DomainSport.Yoga;
+            case SubSport.Pilates: return DomainSport.Pilates;
+            case SubSport.StrengthTraining: return DomainSport.Strength;
+            case SubSport.IndoorWalking or SubSport.CasualWalking or SubSport.SpeedWalking: return DomainSport.Walking;
+            case SubSport.IndoorRowing: return DomainSport.Rowing;
+        }
         if (session?.GetSport() is { } fitSport)
         {
             var mapped = fitSport switch
@@ -135,6 +140,8 @@ public class FitActivityParser : IActivityFileParser
                 Dynastream.Fit.Sport.Cycling => (DomainSport?)DomainSport.Bike,
                 Dynastream.Fit.Sport.Running => (DomainSport?)DomainSport.Run,
                 Dynastream.Fit.Sport.Swimming => (DomainSport?)DomainSport.Swim,
+                Dynastream.Fit.Sport.Walking => DomainSport.Walking,
+                Dynastream.Fit.Sport.Rowing => DomainSport.Rowing,
                 _ => null
             };
             if (mapped is { } m)

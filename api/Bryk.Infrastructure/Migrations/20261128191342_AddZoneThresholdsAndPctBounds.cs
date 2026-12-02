@@ -31,7 +31,9 @@ namespace Bryk.Infrastructure.Migrations
             // Existing overrides were absolute (watts / bpm / seconds per unit). Re-express them as
             // fractions of the sport's threshold (pace as speed: threshold / pace), drop any row whose
             // threshold is missing, then retire the absolute columns.
-            migrationBuilder.Sql(@"
+            // Azure SQL compiles a generated migration batch before its ADD COLUMN statements run.
+            // Defer binding these column names until the preceding statements have executed.
+            migrationBuilder.Sql(@"EXEC(N'
 UPDATE z SET
     LowerPct = CASE WHEN z.Metric = 3
                     THEN CASE WHEN z.UpperBound IS NULL OR z.UpperBound = 0 THEN 0 ELSE ROUND(t.Thr / z.UpperBound, 6) END
@@ -47,7 +49,7 @@ WHERE t.Thr > 0;
 DELETE z FROM AthleteSportZones z
 WHERE NOT EXISTS (SELECT 1 FROM AthleteSportProfiles p
                   WHERE p.AthleteId = z.AthleteId AND p.Sport = z.Sport
-                    AND (CASE WHEN z.Metric = 2 THEN p.Lt2 ELSE p.ThresholdValue END) > 0);");
+                    AND (CASE WHEN z.Metric = 2 THEN p.Lt2 ELSE p.ThresholdValue END) > 0);')");
 
             migrationBuilder.DropColumn(
                 name: "LowerBound",

@@ -23,6 +23,7 @@ export function speedLabel(sport: string, mps: number | null | undefined): { val
   if (mps == null || mps <= 0.05) return { value: '—', unit: '' }
   if (sport === 'Bike') return { value: (mps * 3.6).toFixed(1), unit: 'km/h' }
   if (sport === 'Swim') return { value: clock(100 / mps), unit: '/100m' }
+  if (sport === 'Rowing' || sport === 'SkiErg') return { value: clock(500 / mps), unit: '/500m' }
   return { value: clock(1000 / mps), unit: '/km' }
 }
 

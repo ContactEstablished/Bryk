@@ -108,6 +108,23 @@ public class CoachProposalDto
     public IReadOnlyList<string> Evidence { get; set; } = [];
 }
 
+// ---------- The coach's analysis (model-written prose) ----------
+
+public static class CoachRecoveryCalls
+{
+    public static readonly string[] All = ["push", "steady", "ease off", "rest"];
+}
+
+public class CoachAnalysisDto
+{
+    public string Overview { get; set; } = string.Empty;
+    public IReadOnlyList<string> Strengths { get; set; } = [];
+    public IReadOnlyList<string> WorkOn { get; set; } = [];
+    public string? RecoveryCall { get; set; }                // CoachRecoveryCalls, or null if the model gave something else
+    public string Recovery { get; set; } = string.Empty;
+    public string? RaceOutlook { get; set; }
+}
+
 public class CoachReviewResponse
 {
     public Guid Id { get; set; }
@@ -115,6 +132,7 @@ public class CoachReviewResponse
     public string Model { get; set; } = string.Empty;
     public string Headline { get; set; } = string.Empty;
     public string Summary { get; set; } = string.Empty;
+    public CoachAnalysisDto? Analysis { get; set; }         // null on reviews written before the analysis existed
     public CoachEvidenceDto Evidence { get; set; } = new();
     public CoachPlanWeekDto PlanWeek { get; set; } = new();
     public IReadOnlyList<CoachProposalDto> Proposals { get; set; } = [];

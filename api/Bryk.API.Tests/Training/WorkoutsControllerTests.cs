@@ -100,6 +100,20 @@ public class WorkoutsControllerTests
         ActualDurationSeconds = 1200
     };
 
+    [Theory]
+    [InlineData(Sport.Yoga)]
+    [InlineData(Sport.Pilates)]
+    [InlineData(Sport.Walking)]
+    public async Task List_ManualSportIsLoggedAndReturnedByItsTabFilter(Sport sport)
+    {
+        await using var factory = new BrykWebApplicationFactory();
+        var client = factory.CreateClient();
+        var response = await client.PostAsJsonAsync("/api/v1/workouts", Log(sport, new DateOnly(2026, 3, 1)), JsonOptions);
+        response.StatusCode.Should().Be(HttpStatusCode.Created);
+        var rows = await client.GetFromJsonAsync<List<WorkoutResponse>>($"/api/v1/workouts?sport={sport}", JsonOptions);
+        rows.Should().ContainSingle().Which.Sport.Should().Be(sport);
+    }
+
     [Fact]
     public async Task List_FiltersBySportAndDateRange_NewestFirst()
     {

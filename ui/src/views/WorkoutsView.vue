@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   Activity,
   Bike,
@@ -12,6 +12,8 @@ import {
   type LucideIcon,
 } from 'lucide-vue-next'
 import AppShell from '@/components/layout/AppShell.vue'
+import { workoutLocation } from '@/lib/workoutTabs'
+import WorkoutTabs from '@/components/training/WorkoutTabs.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import TypePill from '@/components/common/TypePill.vue'
@@ -20,25 +22,36 @@ import ImportReviewCard from '@/components/import/ImportReviewCard.vue'
 import { useTrainingStore } from '@/stores/training'
 import { useActivityFilesStore } from '@/stores/activityFiles'
 import { ACCEPTED_EXTENSIONS, MAX_UPLOAD_BYTES } from '@/services/activityFiles'
-import type { PlannedSport } from '@/types/training'
+import type { CompletedSport } from '@/types/training'
 
 const store = useTrainingStore()
 const importStore = useActivityFilesStore()
 const router = useRouter()
+const route = useRoute()
 
 // Local filter state; applying a change reloads page 1 through the store.
-const sport = ref<PlannedSport | null>(null)
+const sport = ref<CompletedSport | null>(null)
 const from = ref<string>('')
 const to = ref<string>('')
 
-const sportOptions: { value: PlannedSport | null; label: string; icon: LucideIcon }[] = [
+const sportOptions: { value: CompletedSport | null; label: string; icon: LucideIcon }[] = [
   { value: null, label: 'All', icon: Activity },
   { value: 'Swim', label: 'Swim', icon: Waves },
   { value: 'Bike', label: 'Bike', icon: Bike },
   { value: 'Run', label: 'Run', icon: Footprints },
   { value: 'Triathlon', label: 'Triathlon', icon: Medal },
   { value: 'Strength', label: 'Strength', icon: Dumbbell },
+  { value: 'Rowing', label: 'Rowing', icon: Waves },
+  { value: 'SkiErg', label: 'SkiErg', icon: Activity },
+  { value: 'Yoga', label: 'Yoga', icon: Activity },
+  { value: 'Pilates', label: 'Pilates', icon: Activity },
+  { value: 'Walking', label: 'Walking', icon: Footprints },
 ]
+
+const visibleSportOptions = computed(() => {
+  const sports = new Set(store.workouts?.map(workout => workout.sport))
+  return sportOptions.filter(option => option.value === null || sports.has(option.value))
+})
 
 function apply() {
   void store.loadWorkouts({
@@ -48,7 +61,7 @@ function apply() {
   })
 }
 
-function selectSport(value: PlannedSport | null) {
+function selectSport(value: CompletedSport | null) {
   sport.value = value
   apply()
 }
@@ -145,6 +158,10 @@ function onCancelled() {
 <template>
   <AppShell title="Workouts" subtitle="Your completed training history.">
     <div class="mx-auto w-full max-w-3xl space-y-5">
+      <WorkoutTabs />
+      <p v-if="typeof route?.query.unavailable === 'string'" role="alert" class="card-surface p-4 text-sm">
+        Couldn’t open that workout. <RouterLink :to="{ name: 'workout-detail', params: { id: route.query.unavailable } }" class="underline">Try again</RouterLink>
+      </p>
       <!-- Import: drop zone, replaced by the review card once a file has been parsed -->
       <ImportReviewCard
         v-if="importStore.preview"
@@ -193,7 +210,7 @@ function onCancelled() {
           <span class="eyebrow block">Sport</span>
           <div class="flex flex-wrap gap-1.5">
             <button
-              v-for="opt in sportOptions"
+              v-for="opt in visibleSportOptions"
               :key="opt.label"
               type="button"
               class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all duration-[120ms]"
@@ -244,7 +261,7 @@ function onCancelled() {
               :class="i > 0 ? 'border-t border-border' : ''"
             >
               <RouterLink
-                :to="`/workouts/${w.id}`"
+                :to="workoutLocation(w)"
                 class="grid grid-cols-[32px_1fr_auto] items-center gap-4 px-6 py-3.5 transition-colors duration-[120ms] hover:bg-muted"
               >
                 <div

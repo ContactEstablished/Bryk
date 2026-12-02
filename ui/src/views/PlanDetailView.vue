@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
 import AppShell from '@/components/layout/AppShell.vue'
@@ -27,6 +27,17 @@ const buildTarget = ref<{
 onMounted(() => {
   void store.loadPlan(id.value)
 })
+
+// ?workout=<plannedWorkoutId> (the dashboard's "View session") opens that workout's structure once loaded.
+watch(
+  () => [plan.value, route.query.workout] as const,
+  ([p, wid]) => {
+    if (!p || typeof wid !== 'string' || buildTarget.value?.plannedWorkoutId === wid) return
+    const pw = p.plannedWorkouts.find((w) => w.id === wid)
+    if (pw) openBuilder(pw)
+  },
+  { immediate: true },
+)
 
 function openBuilder(pw: PlannedWorkoutResponse) {
   if (!plan.value) return

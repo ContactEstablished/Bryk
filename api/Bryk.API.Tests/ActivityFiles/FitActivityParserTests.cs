@@ -5,6 +5,7 @@ using Bryk.Domain.Entities;
 using Bryk.Infrastructure.ActivityFiles;
 using FluentAssertions;
 using Xunit;
+using Fit = Dynastream.Fit;
 
 namespace Bryk.API.Tests.ActivityFiles;
 
@@ -41,6 +42,30 @@ public class FitActivityParserTests
     public void Format_IsFit()
     {
         new FitActivityParser().Format.Should().Be(ActivityFileFormat.Fit);
+    }
+
+    [Theory]
+    [InlineData(Fit.Sport.FitnessEquipment, Fit.SubSport.Yoga, Sport.Yoga)]
+    [InlineData(Fit.Sport.Training, Fit.SubSport.Pilates, Sport.Pilates)]
+    [InlineData(Fit.Sport.Training, Fit.SubSport.StrengthTraining, Sport.Strength)]
+    [InlineData(Fit.Sport.Walking, Fit.SubSport.Generic, Sport.Walking)]
+    public async Task ParseAsync_ImportsSportAndSubSport(Fit.Sport sport, Fit.SubSport subSport, Sport expected)
+    {
+        using var bytes = new MemoryStream();
+        var encoder = new Fit.Encode(Fit.ProtocolVersion.V20);
+        encoder.Open(bytes);
+        var record = new Fit.RecordMesg();
+        record.SetTimestamp(new Fit.DateTime(1000000000u));
+        encoder.Write(record);
+        var session = new Fit.SessionMesg();
+        session.SetSport(sport);
+        session.SetSubSport(subSport);
+        encoder.Write(session);
+        encoder.Close();
+
+        using var data = new MemoryStream(bytes.ToArray());
+        var parsed = await new FitActivityParser().ParseAsync(data);
+        parsed.Sport.Should().Be(expected);
     }
 
     [Fact]

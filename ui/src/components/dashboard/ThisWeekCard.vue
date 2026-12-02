@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import TypePill from '@/components/common/TypePill.vue'
 import DeltaChip from '@/components/common/DeltaChip.vue'
 import { sportToPillKind } from '@/components/common/pills'
@@ -63,6 +63,19 @@ const targetProgress = computed(() => {
   return buildTargetProgress(tw.actualLoad ?? 0, tw.targetLoad)
 })
 
+// The list scrolls inside the card; bring today's session into view without moving the page.
+const scroller = ref<HTMLElement | null>(null)
+watch(
+  () => store.thisWeek,
+  async () => {
+    await nextTick()
+    const box = scroller.value
+    const first = box?.querySelector<HTMLElement>('[data-today="true"]')
+    if (box && first) box.scrollTop = Math.max(0, first.offsetTop - box.offsetTop - 12)
+  },
+  { immediate: true },
+)
+
 const barClass: Record<'good' | 'warn' | 'bad', string> = {
   good: 'bg-good',
   warn: 'bg-warn',
@@ -71,7 +84,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
 </script>
 
 <template>
-  <div class="card-surface">
+  <div class="card-surface flex min-h-0 flex-col">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-6 py-5">
       <h3 class="text-sm font-semibold">This Week</h3>
       <span v-if="store.thisWeek" class="eyebrow">
@@ -82,7 +95,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
       </span>
     </div>
 
-    <div class="p-6">
+    <div class="flex min-h-0 flex-1 flex-col px-6 pt-5 pb-0">
       <!-- Target vs actual (Phase 18). Absent entirely when there is no target. -->
       <div v-if="targetProgress" class="mb-4 flex flex-col gap-1.5">
         <div class="flex items-center justify-between gap-3">
@@ -107,6 +120,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
         </div>
       </div>
 
+      <div ref="scroller" class="this-week-scroll -mr-3 min-h-0 flex-1 overflow-y-auto pr-3 pb-5">
       <!-- Loading (this week not yet fetched) -->
       <p v-if="!store.thisWeek" class="text-sm text-muted-foreground">Loading…</p>
 
@@ -115,6 +129,7 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
         <li
           v-for="session in sessions"
           :key="session.id"
+          :data-today="session.scheduledDate === today"
           class="grid grid-cols-[56px_1fr_auto] items-center gap-3 rounded-[10px] border bg-surface-2 p-3 transition-colors duration-[120ms]"
           :class="
             session.scheduledDate === today
@@ -150,6 +165,14 @@ const barClass: Record<'good' | 'warn' | 'bad', string> = {
         No sessions planned this week.
         <!-- TODO(9-6+): link to /training once the plan-authoring UI ships -->
       </p>
+      </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.this-week-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong, var(--border)) transparent;
+}
+</style>

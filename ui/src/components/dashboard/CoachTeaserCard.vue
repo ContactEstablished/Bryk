@@ -23,6 +23,11 @@ function range(from: string, to: string) {
   return `${f(from)} – ${f(to)}`
 }
 
+// The analysis overview, clamped on the card; "Read more" opens the full analysis on the Coach page.
+const excerpt = computed(() =>
+  !coach.running && coach.review?.analysis?.overview ? coach.review.analysis.overview : null,
+)
+
 const view = computed(() => {
   const r = coach.review
   if (coach.running) {
@@ -61,7 +66,7 @@ function go() {
 
 <template>
   <section
-    class="flex flex-col gap-3 rounded-[14px] border border-brand-text/35 bg-brand/7 p-5"
+    class="flex flex-col gap-3 self-start rounded-[14px] border border-brand-text/35 bg-brand/7 p-5"
     data-testid="coach-teaser"
   >
     <div class="flex items-center gap-2 text-[13px] font-semibold text-brand-text">
@@ -70,6 +75,16 @@ function go() {
     </div>
     <div class="text-[17px] leading-snug font-semibold text-pretty" data-testid="coach-teaser-title">
       {{ view.title }}
+    </div>
+    <div v-if="excerpt" class="flex flex-col gap-1">
+      <p class="line-clamp-7 text-[13px] leading-[1.55] text-pretty text-text-2" data-testid="coach-teaser-excerpt">{{ excerpt }}</p>
+      <RouterLink
+        :to="{ name: 'coach', hash: '#analysis' }"
+        class="self-start text-[13px] font-semibold text-brand-text hover:underline"
+        data-testid="coach-teaser-more"
+      >
+        …read more
+      </RouterLink>
     </div>
     <div class="text-[13px] text-pretty text-text-2">{{ view.body }}</div>
     <button

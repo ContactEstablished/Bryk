@@ -25,6 +25,9 @@ export interface DeviceVitals {
 }
 
 export interface WellnessEntryResponse extends WellnessEntryRequest, DeviceVitals {
+  whoopDayStrain?: number | null
+  skinTempCelsius?: number | null
+  feelingScore?: number | null
   id: string
   date: string
 }

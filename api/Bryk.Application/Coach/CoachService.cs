@@ -212,6 +212,7 @@ public class CoachService(
             Model = llm.Model,
             Headline = parsed.Headline,
             Summary = parsed.Summary,
+            Analysis = parsed.Analysis,
             Evidence = evidence,
             PlanWeek = planWeek,
             Proposals = parsed.Proposals,

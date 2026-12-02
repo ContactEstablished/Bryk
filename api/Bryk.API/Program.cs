@@ -14,11 +14,23 @@ using Bryk.Infrastructure.Services;
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
 using FluentValidation;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// A host can mount provider credentials as private files. Keep the values in
+// application memory so subprocesses such as the Garmin bridge never inherit them.
+var providerFiles = new Dictionary<string, string?>();
+foreach (var key in new[] { "Concept2:ClientId", "Concept2:ClientSecret", "Whoop:ClientId", "Whoop:ClientSecret" })
+{
+    if (builder.Configuration[key] is not { Length: > 0 } &&
+        builder.Configuration[key + "File"] is { Length: > 0 } path && File.Exists(path))
+        providerFiles[key] = File.ReadAllText(path).Trim();
+}
+if (providerFiles.Count > 0) builder.Configuration.AddInMemoryCollection(providerFiles);
 
 // Add services to the container
 builder.Services.AddControllers()
@@ -107,10 +119,14 @@ builder.Services.AddScoped<IWorkoutRepository, WorkoutRepository>();
 builder.Services.AddScoped<IActivityFileRepository, ActivityFileRepository>();
 builder.Services.AddScoped<IDailyWellnessRepository, DailyWellnessRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+if (builder.Environment.IsEnvironment("StakeholderDemo"))
+    builder.Services.AddScoped<ICurrentUserService, Bryk.API.Security.StakeholderDemoAthlete>();
+else
+    builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IOnboardingService, OnboardingService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IRaceReadinessService, RaceReadinessService>();
 builder.Services.AddScoped<IGoalService, GoalService>();
 builder.Services.AddScoped<ITrainingPlanService, TrainingPlanService>();
 builder.Services.AddScoped<IStructuredWorkoutService, StructuredWorkoutService>();
@@ -132,6 +148,23 @@ builder.Services.AddScoped<Bryk.Application.Connections.IConnectionsService, Bry
 builder.Services.AddHttpClient<Bryk.Application.Coach.ICoachLlm, Bryk.Infrastructure.Services.OpenRouterCoachLlm>(c => c.Timeout = TimeSpan.FromSeconds(90));
 builder.Services.AddSingleton<Bryk.Application.Coach.ICoachReviewStore, Bryk.Infrastructure.Services.FileCoachReviewStore>();
 builder.Services.AddScoped<Bryk.Application.Coach.ICoachService, Bryk.Application.Coach.CoachService>();
+
+// WHOOP: OAuth + v2 API client; tokens encrypted with Data Protection in a per-user folder outside the repo.
+builder.Services.AddDataProtection().SetApplicationName("Bryk");
+builder.Services.AddSingleton<Bryk.Application.Connections.Whoop.ISecretProtector, Bryk.API.Security.DataProtectionSecretProtector>();
+builder.Services.AddSingleton<Bryk.Application.Connections.Whoop.IWhoopTokenStore, Bryk.Infrastructure.Services.Whoop.FileWhoopTokenStore>();
+builder.Services.AddSingleton<Bryk.Application.Connections.Whoop.IWhoopAuthStateStore, Bryk.Infrastructure.Services.Whoop.InMemoryWhoopAuthStateStore>();
+builder.Services.AddHttpClient<Bryk.Application.Connections.Whoop.IWhoopClient, Bryk.Infrastructure.Services.Whoop.WhoopClient>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddScoped<Bryk.Application.Connections.Whoop.IWhoopService, Bryk.Application.Connections.Whoop.WhoopService>();
+builder.Services.AddScoped<Bryk.Application.Connections.Whoop.IWhoopImportService, Bryk.Application.Connections.Whoop.WhoopImportService>();
+
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<Bryk.Application.Connections.Concept2.IConcept2Client, Bryk.Infrastructure.Services.Concept2.Concept2Client>(
+    c => c.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<Bryk.Application.Connections.Concept2.IConcept2TokenStore, Bryk.Infrastructure.Services.Concept2.Concept2TokenStore>();
+builder.Services.AddScoped<Bryk.Application.Connections.Concept2.Concept2Service>();
+builder.Services.AddScoped<Bryk.Application.Connections.Concept2.IErgMachines, Bryk.Infrastructure.Services.Concept2.ErgMachines>();
 
 var app = builder.Build();
 
@@ -159,9 +192,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+if (app.Environment.IsEnvironment("StakeholderDemo"))
+    Bryk.API.Security.StakeholderDemo.UseStakeholderPreview(app);
+
 app.UseCors("AllowVueFrontend");
 
 app.UseAuthorization();
+
+// In a combined deployment the Vue build is placed in wwwroot beside the API.
+if (File.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html")))
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+    app.MapFallback("/api/{**path}", () => Results.NotFound());
+    app.MapFallbackToFile("index.html");
+}
 
 app.MapControllers();
 

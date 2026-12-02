@@ -21,6 +21,7 @@ public class ConnectionsService(
     private static readonly ConnectionProviderResponse[] Catalogue =
     [
         new() { Key = "garmin", Name = "Garmin Connect", Category = "Device", Description = "Watches and bike computers. Activities sync with full heart-rate, power and pace streams.", DataTypes = ["Activities", "Heart rate", "Power", "Sleep", "HRV"] },
+        new() { Key = "concept2", Name = "Concept2 Logbook", Category = "Device", Status = "available", Description = "Import rowing, SkiErg and BikeErg workouts from your Logbook.", DataTypes = ["Workouts", "Distance", "Heart rate"] },
         new() { Key = "strava", Name = "Strava", Category = "Platform", Description = "Pull activities recorded on any device that uploads to Strava.", DataTypes = ["Activities"] },
         new() { Key = "apple-health", Name = "Apple Health", Category = "Health", Description = "Apple Watch workouts plus sleep, resting heart rate and weight via the Bryk iOS app.", DataTypes = ["Activities", "Sleep", "Resting HR", "Weight"] },
         new() { Key = "whoop", Name = "WHOOP", Category = "Recovery", Description = "Recovery, strain and sleep to drive readiness and daily load decisions.", DataTypes = ["Recovery", "HRV", "Sleep", "Strain"] },

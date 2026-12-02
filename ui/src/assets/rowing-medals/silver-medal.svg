@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 498" width="300" height="498" role="img" aria-labelledby="silver-title silver-description">
+  <title id="silver-title">Second place silver medal</title>
+  <desc id="silver-description">A striped red, ivory and navy ribbon suspends a polished silver medal. Laurel branches frame a raised numeral 2.</desc>
+  <defs>
+    <linearGradient id="silver-edge" x1="14%" y1="1%" x2="84%" y2="99%">
+      <stop offset="0%" stop-color="#e0e2e3"/>
+      <stop offset="20%" stop-color="#f1f2f2"/>
+      <stop offset="43%" stop-color="#95999d"/>
+      <stop offset="68%" stop-color="#55595e"/>
+      <stop offset="82%" stop-color="#cdd0d2"/>
+      <stop offset="100%" stop-color="#787c81"/>
+    </linearGradient>
+    <linearGradient id="silver-rim" x1="22%" y1="0%" x2="76%" y2="100%">
+      <stop offset="0%" stop-color="#cdd0d2"/>
+      <stop offset="9%" stop-color="#f1f2f2"/>
+      <stop offset="16%" stop-color="#fcfcfa"/>
+      <stop offset="24%" stop-color="#cdd0d2"/>
+      <stop offset="43%" stop-color="#a8adb1"/>
+      <stop offset="64%" stop-color="#95999d"/>
+      <stop offset="76%" stop-color="#cdd0d2"/>
+      <stop offset="83%" stop-color="#f1f2f2"/>
+      <stop offset="92%" stop-color="#bbc0c3"/>
+      <stop offset="100%" stop-color="#95999d"/>
+    </linearGradient>
+    <linearGradient id="silver-groove" x1="14%" y1="1%" x2="84%" y2="99%">
+      <stop offset="0%" stop-color="#55595e"/>
+      <stop offset="26%" stop-color="#787c81"/>
+      <stop offset="48%" stop-color="#95999d"/>
+      <stop offset="74%" stop-color="#bbc0c3"/>
+      <stop offset="100%" stop-color="#f1f2f2"/>
+    </linearGradient>
+    <linearGradient id="silver-field" x1="9%" y1="8%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#cdd0d2"/>
+      <stop offset="19%" stop-color="#e0e2e3"/>
+      <stop offset="32%" stop-color="#cdd0d2"/>
+      <stop offset="51%" stop-color="#bbc0c3"/>
+      <stop offset="67%" stop-color="#a8adb1"/>
+      <stop offset="79%" stop-color="#95999d"/>
+      <stop offset="100%" stop-color="#bbc0c3"/>
+    </linearGradient>
+    <linearGradient id="silver-polish" x1="10%" y1="8%" x2="87%" y2="94%">
+      <stop offset="0%" stop-color="#fcfcfa" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#fcfcfa" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#fcfcfa" stop-opacity="0.17"/>
+      <stop offset="34%" stop-color="#fcfcfa" stop-opacity="0.26"/>
+      <stop offset="43%" stop-color="#fcfcfa" stop-opacity="0.04"/>
+      <stop offset="54%" stop-color="#fcfcfa" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#393d44" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#393d44" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silver-relief" x1="14%" y1="1%" x2="84%" y2="99%">
+      <stop offset="0%" stop-color="#fcfcfa"/>
+      <stop offset="23%" stop-color="#f1f2f2"/>
+      <stop offset="45%" stop-color="#e0e2e3"/>
+      <stop offset="57%" stop-color="#cdd0d2"/>
+      <stop offset="72%" stop-color="#a8adb1"/>
+      <stop offset="95%" stop-color="#95999d"/>
+      <stop offset="100%" stop-color="#cdd0d2"/>
+    </linearGradient>
+    <linearGradient id="silver-bevel" x1="14%" y1="1%" x2="84%" y2="99%">
+      <stop offset="0%" stop-color="#fcfcfa"/>
+      <stop offset="40%" stop-color="#f1f2f2"/>
+      <stop offset="52%" stop-color="#cdd0d2"/>
+      <stop offset="75%" stop-color="#787c81"/>
+      <stop offset="100%" stop-color="#55595e"/>
+    </linearGradient>
+    <linearGradient id="silver-leaves" gradientUnits="userSpaceOnUse" x1="74" y1="253" x2="200" y2="447">
+      <stop offset="0%" stop-color="#f1f2f2"/>
+      <stop offset="24%" stop-color="#e0e2e3"/>
+      <stop offset="45%" stop-color="#cdd0d2"/>
+      <stop offset="68%" stop-color="#e0e2e3"/>
+      <stop offset="84%" stop-color="#bbc0c3"/>
+      <stop offset="100%" stop-color="#a8adb1"/>
+    </linearGradient>
+    <linearGradient id="silver-leaf-fold" gradientUnits="userSpaceOnUse" x1="70" y1="265" x2="201" y2="443">
+      <stop offset="0%" stop-color="#cdd0d2"/>
+      <stop offset="29%" stop-color="#a8adb1"/>
+      <stop offset="52%" stop-color="#a8adb1"/>
+      <stop offset="79%" stop-color="#bbc0c3"/>
+      <stop offset="100%" stop-color="#95999d"/>
+    </linearGradient>
+    <linearGradient id="silver-stem" gradientUnits="userSpaceOnUse" x1="150" y1="252" x2="150" y2="450">
+      <stop offset="0%" stop-color="#cdd0d2"/>
+      <stop offset="27%" stop-color="#bbc0c3"/>
+      <stop offset="65%" stop-color="#95999d"/>
+      <stop offset="100%" stop-color="#95999d"/>
+    </linearGradient>
+    <linearGradient id="silver-buckle" gradientUnits="userSpaceOnUse" x1="107" y1="150" x2="188" y2="190">
+      <stop offset="0%" stop-color="#95999d"/>
+      <stop offset="13%" stop-color="#f1f2f2"/>
+      <stop offset="26%" stop-color="#cdd0d2"/>
+      <stop offset="42%" stop-color="#95999d"/>
+      <stop offset="60%" stop-color="#cdd0d2"/>
+      <stop offset="72%" stop-color="#fcfcfa"/>
+      <stop offset="84%" stop-color="#bbc0c3"/>
+      <stop offset="100%" stop-color="#787c81"/>
+    </linearGradient>
+    <linearGradient id="silver-collar" x1="0" y1="0" x2="1" y2=".15">
+      <stop offset="0%" stop-color="#787c81"/>
+      <stop offset="14%" stop-color="#bbc0c3"/>
+      <stop offset="33%" stop-color="#f1f2f2"/>
+      <stop offset="65%" stop-color="#cdd0d2"/>
+      <stop offset="84%" stop-color="#a8adb1"/>
+      <stop offset="100%" stop-color="#787c81"/>
+    </linearGradient>
+    <linearGradient id="silver-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#28597b"/>
+      <stop offset="40%" stop-color="#356789"/>
+      <stop offset="76%" stop-color="#214c6d"/>
+      <stop offset="100%" stop-color="#153750"/>
+    </linearGradient>
+    <linearGradient id="silver-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#973c3c"/>
+      <stop offset="42%" stop-color="#b35750"/>
+      <stop offset="76%" stop-color="#984340"/>
+      <stop offset="100%" stop-color="#74322f"/>
+    </linearGradient>
+    <linearGradient id="silver-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f1e9"/>
+      <stop offset="43%" stop-color="#fffdf5"/>
+      <stop offset="82%" stop-color="#e6e2d8"/>
+      <stop offset="100%" stop-color="#c8c3b9"/>
+    </linearGradient>
+    <linearGradient id="silver-ribbon-turn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121926" stop-opacity="0"/>
+      <stop offset="62%" stop-color="#121926" stop-opacity="0"/>
+      <stop offset="84%" stop-color="#121926" stop-opacity="0.05"/>
+      <stop offset="96%" stop-color="#16141a" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#16141a" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="silver-upper-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(99 295) rotate(-29) scale(104 57)">
+      <stop offset="0%" stop-color="#fcfcfa" stop-opacity="0.49"/>
+      <stop offset="34%" stop-color="#fcfcfa" stop-opacity="0.33"/>
+      <stop offset="72%" stop-color="#fcfcfa" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#fcfcfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="silver-reflected-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(218 429) rotate(-34) scale(83 43)">
+      <stop offset="0%" stop-color="#f1f2f2" stop-opacity="0.34"/>
+      <stop offset="44%" stop-color="#e0e2e3" stop-opacity="0.19"/>
+      <stop offset="100%" stop-color="#e0e2e3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="silver-weave" width="4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <path d="M0 .6h4" stroke="#fff" stroke-opacity=".12" stroke-width=".55"/>
+      <path d="M0 1.5h4" stroke="#14181c" stroke-opacity=".095" stroke-width=".55"/>
+    </pattern>
+  </defs>
+  <g id="silver-suspension">
+    <rect x="132" y="187" width="36" height="30" rx="5" fill="url(#silver-collar)" stroke="#787c81" stroke-width=".9"/>
+    <rect x="106" y="153" width="88" height="40" rx="16" fill="none" stroke="#787c81" stroke-width="9.6"/>
+    <rect x="106" y="152" width="88" height="40" rx="16" fill="none" stroke="url(#silver-buckle)" stroke-width="8.8"/>
+    <path d="M102.6 171v-3c0-9.5 7.5-17.4 16.3-18.4 M180 194.8c8.7-1.4 15.5-8 16.3-16" stroke="#fcfcfa" opacity=".57" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="silver-ribbon">
+    <g id="silver-back-strap">
+      <path d="M238 10 H183 l-56 158 H182 Z" fill="url(#silver-blue)"/>
+      <path d="M220 10 H183 l-56 158 H164 Z" fill="url(#silver-ivory)"/>
+      <path d="M201 10 H183 l-56 158 H145 Z" fill="url(#silver-red)"/>
+      <path d="M238 10 H183 l-56 158 H182 Z" fill="url(#silver-weave)"/>
+      <path d="M238 10 H183 l-56 158 H182 Z" fill="url(#silver-ribbon-turn)"/>
+      <path d="M238 10 H183 l-56 158 H182 Z" fill="#162439" opacity=".085"/>
+    </g>
+    <g id="silver-front-strap">
+      <path d="M62 10 H117 l56 158 H118 Z" fill="url(#silver-blue)"/>
+      <path d="M80 10 H117 l56 158 H136 Z" fill="url(#silver-ivory)"/>
+      <path d="M99 10 H117 l56 158 H155 Z" fill="url(#silver-red)"/>
+      <path d="M62 10 H117 l56 158 H118 Z" fill="url(#silver-weave)"/>
+      <path d="M62 10 H117 l56 158 H118 Z" fill="url(#silver-ribbon-turn)"/>
+    </g>
+  </g>
+  <g id="silver-coin">
+    <circle cx="150" cy="348" r="138" fill="url(#silver-edge)"/>
+    <circle cx="150" cy="348" r="135.8" fill="url(#silver-rim)"/>
+    <path d="M96.51 468.13 A131.5 131.5 0 0 1 18.5 348" fill="none" stroke="#fcfcfa" stroke-opacity=".36" stroke-width=".85"/>
+    <path d="M21.37 320.66 A131.5 131.5 0 0 1 94.43 228.82" fill="none" stroke="#fcfcfa" stroke-opacity=".36" stroke-width=".85"/>
+    <path d="M197.13 225.23 A131.5 131.5 0 0 1 268.19 290.35" fill="none" stroke="#fcfcfa" stroke-opacity=".36" stroke-width=".85"/>
+    <circle cx="150" cy="348" r="125.2" fill="url(#silver-groove)"/>
+    <circle cx="150" cy="348" r="120.8" fill="url(#silver-field)"/>
+    <circle cx="150" cy="348" r="120.8" fill="url(#silver-polish)"/>
+    <circle cx="150" cy="348" r="120.8" fill="url(#silver-upper-glow)"/>
+    <circle cx="150" cy="348" r="120.8" fill="url(#silver-reflected-light)"/>
+    <circle cx="150" cy="348" r="119.6" fill="none" stroke="#f1f2f2" stroke-width=".6" opacity=".5"/>
+  </g>
+  <g id="silver-wreath">
+    <g id="silver-left-laurel">
+      <path d="M162.19 447.75 A100 100.5 0 0 1 107.74 256.92" fill="none" stroke="url(#silver-stem)" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="M129.21 446.3 C124.97 443.93 116.33 445.12 110.1 451.07 C116.64 450.41 122.12 452.88 129.21 446.3 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M129.21 446.3 Q118.22 448.63 110.1 451.07 C116.64 450.41 122.12 452.88 129.21 446.3 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M124.12 445.08 C124.08 440.83 119.45 434.67 112.25 432.34 C115.57 437.1 116.07 442.34 124.12 445.08 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M124.12 445.08 Q117.6 437.58 112.25 432.34 C115.57 437.1 116.07 442.34 124.12 445.08 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M103.05 436.74 C99.23 433.06 89.88 432.02 81.81 436.74 C88.82 437.78 93.92 441.89 103.05 436.74 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M103.05 436.74 Q90.94 436.3 81.81 436.74 C88.82 437.78 93.92 441.89 103.05 436.74 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M98.5 434.15 C100.09 429.81 97.7 421.89 91.19 416.93 C92.77 422.96 91.27 428.48 98.5 434.15 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M98.5 434.15 Q94.68 424.18 91.19 416.93 C92.77 422.96 91.27 428.48 98.5 434.15 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M80.53 420.29 C77.56 415.47 68.21 411.98 58.67 414.84 C65.61 417.73 69.79 423.34 80.53 420.29 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M80.53 420.29 Q68.19 416.73 58.67 414.84 C65.61 417.73 69.79 423.34 80.53 420.29 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M76.86 416.54 C79.53 412.4 78.82 403.67 73.09 397.13 C73.39 403.72 70.55 409.1 76.86 416.54 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M76.86 416.54 Q75.11 405.4 73.09 397.13 C73.39 403.72 70.55 409.1 76.86 416.54 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M63.4 398.25 C62.23 392.43 54.33 385.68 43.95 385.13 C49.71 390.44 51.77 397.46 63.4 398.25 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M63.4 398.25 Q52.59 390.36 43.95 385.13 C49.71 390.44 51.77 397.46 63.4 398.25 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M60.9 393.63 C65.02 390.53 67.43 381.76 64.11 373.33 C62.05 379.87 57.32 384.11 60.9 393.63 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M60.9 393.63 Q63.15 382.12 64.11 373.33 C62.05 379.87 57.32 384.11 60.9 393.63 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M52.97 372.31 C53.26 366.25 47.12 357.61 36.95 354.52 C41.34 361.2 41.63 368.68 52.97 372.31 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M52.97 372.31 Q44.22 361.83 36.95 354.52 C41.34 361.2 41.63 368.68 52.97 372.31 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M51.84 367.18 C56.62 364.97 60.89 356.74 59.34 347.62 C55.89 353.7 50.25 356.92 51.84 367.18 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M51.84 367.18 Q56.53 356.19 59.34 347.62 C55.89 353.7 50.25 356.92 51.84 367.18 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M50.06 344.49 C51.81 338.68 47.94 328.81 38.82 323.36 C41.46 330.9 39.93 338.22 50.06 344.49 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M50.06 344.49 Q44.11 332.21 38.82 323.36 C41.46 330.9 39.93 338.22 50.06 344.49 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M50.38 339.24 C55.63 338.8 62.46 332.53 64.12 323.43 C58.8 327.96 52.4 329.06 50.38 339.24 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M50.38 339.24 Q58.55 330.52 64.12 323.43 C58.8 327.96 52.4 329.06 50.38 339.24 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M54.89 316.94 C58.43 312.18 58.17 301.8 51.63 293.71 C51.54 301.54 47.7 307.77 54.89 316.94 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M54.89 316.94 Q53.53 303.63 51.63 293.71 C51.54 301.54 47.7 307.77 54.89 316.94 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M56.64 311.98 C61.75 312.62 69.58 307.99 73.05 299.62 C67.03 302.89 60.67 302.65 56.64 311.98 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M56.64 311.98 Q66.25 305.28 73.05 299.62 C67.03 302.89 60.67 302.65 56.64 311.98 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M67.1 291.8 C71.46 288.18 73.61 278.44 69.45 269.39 C67.56 276.67 62.58 281.58 67.1 291.8 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M67.1 291.8 Q68.91 279.08 69.45 269.39 C67.56 276.67 62.58 281.58 67.1 291.8 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M70.14 287.52 C74.54 289.73 83.14 288.11 89.05 281.73 C82.53 282.72 76.87 280.46 70.14 287.52 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M70.14 287.52 Q81.04 284.61 89.05 281.73 C82.53 282.72 76.87 280.46 70.14 287.52 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M85.72 271.01 C90.48 268.68 94.66 260.25 92.99 251.05 C89.61 257.28 84 260.67 85.72 271.01 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M85.72 271.01 Q90.27 259.78 92.99 251.05 C89.61 257.28 84 260.67 85.72 271.01 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M89.82 267.74 C93.45 270.59 101.72 270.77 108.45 266.11 C102.22 265.75 97.44 262.62 89.82 267.74 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M89.82 267.74 Q100.47 267.18 108.45 266.11 C102.22 265.75 97.44 262.62 89.82 267.74 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+      <path d="M97.01 262.77 C101.69 263.12 108.76 258.57 111.77 250.81 C106.33 254.05 100.52 254.12 97.01 262.77 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M97.01 262.77 Q105.67 256.25 111.77 250.81 C106.33 254.05 100.52 254.12 97.01 262.77 Z" fill="url(#silver-leaf-fold)" opacity=".71"/>
+    </g>
+    <g id="silver-right-laurel">
+      <path d="M137.81 447.75 A100 100.5 0 0 0 192.26 256.92" fill="none" stroke="url(#silver-stem)" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="M170.79 446.3 C175.03 443.93 183.67 445.12 189.9 451.07 C183.36 450.41 177.88 452.88 170.79 446.3 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M170.79 446.3 Q181.78 448.63 189.9 451.07 C183.36 450.41 177.88 452.88 170.79 446.3 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M175.88 445.08 C175.92 440.83 180.55 434.67 187.75 432.34 C184.43 437.1 183.93 442.34 175.88 445.08 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M175.88 445.08 Q182.4 437.58 187.75 432.34 C184.43 437.1 183.93 442.34 175.88 445.08 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M196.95 436.74 C200.77 433.06 210.12 432.02 218.19 436.74 C211.18 437.78 206.08 441.89 196.95 436.74 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M196.95 436.74 Q209.06 436.3 218.19 436.74 C211.18 437.78 206.08 441.89 196.95 436.74 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M201.5 434.15 C199.91 429.81 202.3 421.89 208.81 416.93 C207.23 422.96 208.73 428.48 201.5 434.15 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M201.5 434.15 Q205.32 424.18 208.81 416.93 C207.23 422.96 208.73 428.48 201.5 434.15 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M219.47 420.29 C222.44 415.47 231.79 411.98 241.33 414.84 C234.39 417.73 230.21 423.34 219.47 420.29 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M219.47 420.29 Q231.81 416.73 241.33 414.84 C234.39 417.73 230.21 423.34 219.47 420.29 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M223.14 416.54 C220.47 412.4 221.18 403.67 226.91 397.13 C226.61 403.72 229.45 409.1 223.14 416.54 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M223.14 416.54 Q224.89 405.4 226.91 397.13 C226.61 403.72 229.45 409.1 223.14 416.54 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M236.6 398.25 C237.77 392.43 245.67 385.68 256.05 385.13 C250.29 390.44 248.23 397.46 236.6 398.25 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M236.6 398.25 Q247.41 390.36 256.05 385.13 C250.29 390.44 248.23 397.46 236.6 398.25 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M239.1 393.63 C234.98 390.53 232.57 381.76 235.89 373.33 C237.95 379.87 242.68 384.11 239.1 393.63 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M239.1 393.63 Q236.85 382.12 235.89 373.33 C237.95 379.87 242.68 384.11 239.1 393.63 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M247.03 372.31 C246.74 366.25 252.88 357.61 263.05 354.52 C258.66 361.2 258.37 368.68 247.03 372.31 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M247.03 372.31 Q255.78 361.83 263.05 354.52 C258.66 361.2 258.37 368.68 247.03 372.31 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M248.16 367.18 C243.38 364.97 239.11 356.74 240.66 347.62 C244.11 353.7 249.75 356.92 248.16 367.18 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M248.16 367.18 Q243.47 356.19 240.66 347.62 C244.11 353.7 249.75 356.92 248.16 367.18 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M249.94 344.49 C248.19 338.68 252.06 328.81 261.18 323.36 C258.54 330.9 260.07 338.22 249.94 344.49 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M249.94 344.49 Q255.89 332.21 261.18 323.36 C258.54 330.9 260.07 338.22 249.94 344.49 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M249.62 339.24 C244.37 338.8 237.54 332.53 235.88 323.43 C241.2 327.96 247.6 329.06 249.62 339.24 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M249.62 339.24 Q241.45 330.52 235.88 323.43 C241.2 327.96 247.6 329.06 249.62 339.24 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M245.11 316.94 C241.57 312.18 241.83 301.8 248.37 293.71 C248.46 301.54 252.3 307.77 245.11 316.94 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M245.11 316.94 Q246.47 303.63 248.37 293.71 C248.46 301.54 252.3 307.77 245.11 316.94 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M243.36 311.98 C238.25 312.62 230.42 307.99 226.95 299.62 C232.97 302.89 239.33 302.65 243.36 311.98 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M243.36 311.98 Q233.75 305.28 226.95 299.62 C232.97 302.89 239.33 302.65 243.36 311.98 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M232.9 291.8 C228.54 288.18 226.39 278.44 230.55 269.39 C232.44 276.67 237.42 281.58 232.9 291.8 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M232.9 291.8 Q231.09 279.08 230.55 269.39 C232.44 276.67 237.42 281.58 232.9 291.8 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M229.86 287.52 C225.46 289.73 216.86 288.11 210.95 281.73 C217.47 282.72 223.13 280.46 229.86 287.52 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M229.86 287.52 Q218.96 284.61 210.95 281.73 C217.47 282.72 223.13 280.46 229.86 287.52 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M214.28 271.01 C209.52 268.68 205.34 260.25 207.01 251.05 C210.39 257.28 216 260.67 214.28 271.01 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M214.28 271.01 Q209.73 259.78 207.01 251.05 C210.39 257.28 216 260.67 214.28 271.01 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M210.18 267.74 C206.55 270.59 198.28 270.77 191.55 266.11 C197.78 265.75 202.56 262.62 210.18 267.74 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M210.18 267.74 Q199.53 267.18 191.55 266.11 C197.78 265.75 202.56 262.62 210.18 267.74 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+      <path d="M202.99 262.77 C198.31 263.12 191.24 258.57 188.23 250.81 C193.67 254.05 199.48 254.12 202.99 262.77 Z" fill="url(#silver-leaves)" stroke="#787c81" stroke-opacity=".36" stroke-width=".48"/>
+      <path d="M202.99 262.77 Q194.33 256.25 188.23 250.81 C193.67 254.05 199.48 254.12 202.99 262.77 Z" fill="url(#silver-leaf-fold)" opacity=".58"/>
+    </g>
+  </g>
+  <g id="silver-numeral" transform="translate(103.5 286)" stroke-linejoin="round">
+    <path transform="translate(.7 2)" d="M9 37 C12 17 26 4 47 4 C69 4 82 16 82 35 C82 56 62 71 39 90 L28 99 L61 99 C71 99 75 95 80 85 L85 87 L78 116 L8 116 L8 110 C20 97 36 81 46 66 C56 52 61 42 61 31 C61 19 55 12 46 12 C36 12 29 19 27 27 C32 28 35 32 35 37 C35 43 31 47 25 47 C17 47 12 43 9 37 Z" fill="#787c81" stroke="#787c81" stroke-width="1.5"/>
+    <path d="M9 37 C12 17 26 4 47 4 C69 4 82 16 82 35 C82 56 62 71 39 90 L28 99 L61 99 C71 99 75 95 80 85 L85 87 L78 116 L8 116 L8 110 C20 97 36 81 46 66 C56 52 61 42 61 31 C61 19 55 12 46 12 C36 12 29 19 27 27 C32 28 35 32 35 37 C35 43 31 47 25 47 C17 47 12 43 9 37 Z" fill="url(#silver-relief)" stroke="url(#silver-bevel)" stroke-width="2.15"/>
+  </g>
+</svg>

@@ -10,7 +10,7 @@ import type {
   WorkoutResponse,
   LogWorkoutRequest,
   UpdateWorkoutRequest,
-  PlannedSport,
+  CompletedSport,
 } from '@/types/training'
 
 export async function getThisWeek(): Promise<ThisWeekResponse> {
@@ -121,7 +121,7 @@ export async function getRecentWorkouts(take = 10): Promise<WorkoutResponse[]> {
 export interface WorkoutListParams {
   from?: string
   to?: string
-  sport?: PlannedSport
+  sport?: CompletedSport
   skip?: number
   take?: number
 }

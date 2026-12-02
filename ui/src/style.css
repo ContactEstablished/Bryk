@@ -31,6 +31,10 @@
   --bike: oklch(0.78 0.15 60);
   --run: oklch(0.72 0.17 340);
   --strength: oklch(0.64 0.16 288);
+  /* daily vitals rings (outer to inner) */
+  --ring-sleep: #8f84ff;
+  --ring-calories: #f08a4b;
+  --ring-steps: #2ec4a9;
   /* status */
   --good-c: oklch(0.80 0.15 160);
   --warn-c: oklch(0.84 0.14 85);
@@ -125,6 +129,9 @@
   --swim: oklch(0.5 0.11 225);
   --bike: oklch(0.54 0.14 55);
   --run: oklch(0.52 0.19 345);
+  --ring-sleep: #6556e8;
+  --ring-calories: #de6822;
+  --ring-steps: #009781;
   --strength: oklch(0.45 0.17 290);
   --good-c: oklch(0.48 0.13 158);
   --warn-c: oklch(0.52 0.12 70);

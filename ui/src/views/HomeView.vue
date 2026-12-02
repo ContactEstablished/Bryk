@@ -15,7 +15,9 @@ import WeightCard from '@/components/dashboard/WeightCard.vue'
 import HrvCard from '@/components/dashboard/HrvCard.vue'
 import FormCard from '@/components/dashboard/FormCard.vue'
 import RecentActivityCard from '@/components/dashboard/RecentActivityCard.vue'
-import DailyVitalsCard from '@/components/dashboard/DailyVitalsCard.vue'
+import TodaySessionHero from '@/components/dashboard/TodaySessionHero.vue'
+import VitalsRingsCard from '@/components/dashboard/VitalsRingsCard.vue'
+import WhoopStrainCard from '@/components/dashboard/WhoopStrainCard.vue'
 import WellnessQuickEntryCard from '@/components/wellness/WellnessQuickEntryCard.vue'
 
 const router = useRouter()
@@ -89,7 +91,23 @@ const formattedDate = computed(() => {
 
   <!-- Dashboard shell -->
   <AppShell v-else title="Dashboard" :subtitle="formattedDate">
-    <!-- Top stat row -->
+    <!-- Today's session + primary race -->
+    <div class="stagger-in grid grid-cols-1 gap-[18px] lg:grid-cols-[minmax(0,1.64fr)_minmax(325px,1fr)]">
+      <TodaySessionHero />
+      <PrimaryGoalCard />
+    </div>
+
+    <!-- The week + today's vitals -->
+    <!-- Daily Vitals sets the row height; This Week fills it and scrolls inside. -->
+    <div class="stagger-in grid grid-cols-1 gap-[18px] lg:grid-cols-2">
+      <div class="relative max-lg:max-h-[440px] max-lg:[&>*]:max-h-[440px]">
+        <ThisWeekCard class="lg:absolute lg:inset-0" />
+      </div>
+      <VitalsRingsCard />
+    </div>
+
+    <!-- Stat row -->
+    <WhoopStrainCard />
     <div class="stagger-in grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <WeeklyLoadCard />
       <RestingHrCard />
@@ -97,34 +115,21 @@ const formattedDate = computed(() => {
       <FormCard />
     </div>
 
-    <!-- Device vitals: sleep score, calories, steps, avg/resting HR -->
-    <div class="stagger-in">
-      <DailyVitalsCard />
-    </div>
-
     <!-- Wellness: today's entry plus the two metrics with no tile of their own -->
     <div class="stagger-in grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="lg:col-span-2">
+      <div id="wellness-entry" class="scroll-mt-24 lg:col-span-2">
         <WellnessQuickEntryCard />
       </div>
       <WeightCard />
       <HrvCard />
     </div>
 
-    <!-- Middle row: training plan + primary goal -->
+    <!-- Coach + recent activity -->
     <div class="stagger-in grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div class="lg:col-span-2">
-        <ThisWeekCard />
+        <RecentActivityCard />
       </div>
-      <div class="flex flex-col gap-4">
-        <CoachTeaserCard />
-        <PrimaryGoalCard />
-      </div>
-    </div>
-
-    <!-- Bottom: recent activity -->
-    <div class="stagger-in">
-      <RecentActivityCard />
+      <CoachTeaserCard />
     </div>
   </AppShell>
 </template>

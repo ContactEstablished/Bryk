@@ -4,6 +4,7 @@ import type { Sport, MethodologyChoice } from '@/types/onboarding'
 // sports. Onboarding's Sport union stays cardio-only by design (Strength is a conscious gap in the
 // threshold flow), so training extends it here rather than widening the shared onboarding type.
 export type PlannedSport = Sport | 'Strength'
+export type CompletedSport = PlannedSport | 'Rowing' | 'SkiErg' | 'Yoga' | 'Pilates' | 'Walking'
 
 // Mirrors Bryk.Application.Training.PlannedWorkoutResponse. Dates are 'YYYY-MM-DD' (DateOnly).
 export interface PlannedWorkoutResponse {
@@ -60,12 +61,13 @@ export interface WorkoutResponse {
   trainingPlanId: string | null
   // Title of the linked planned session; null/absent for unplanned workouts.
   plannedTitle?: string | null
-  sport: PlannedSport
+  sport: CompletedSport
   completedDate: string
   actualDurationSeconds: number | null
   actualDistanceMeters: number | null
   avgHr: number | null
   maxHr: number | null
+  whoopWorkoutStrain?: number | null
   computedLoad: number | null
   loadOverride: number | null
   effectiveLoad: number | null
@@ -86,7 +88,7 @@ export interface WorkoutStepResultDto {
 }
 
 export interface LogWorkoutRequest {
-  sport: PlannedSport
+  sport: CompletedSport
   completedDate: string
   plannedWorkoutId: string | null
   actualDurationSeconds: number | null

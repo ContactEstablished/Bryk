@@ -3,6 +3,9 @@ namespace Bryk.Application.Wellness;
 public class WellnessEntryResponse
 {
     public Guid Id { get; set; }
+    public decimal? WhoopDayStrain { get; set; }
+    public decimal? SkinTempCelsius { get; set; }
+    public int? FeelingScore { get; set; }
     public DateOnly Date { get; set; }
     public decimal? SleepHours { get; set; }
     public int? SleepQuality { get; set; }

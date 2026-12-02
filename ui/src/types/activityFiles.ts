@@ -1,4 +1,4 @@
-import type { PlannedSport } from '@/types/training'
+import type { CompletedSport, PlannedSport } from '@/types/training'
 
 export type ActivityFileFormat = 'Fit' | 'Tcx' | 'Gpx'
 
@@ -8,7 +8,7 @@ export interface ZoneHistogramEntry {
 }
 
 export interface ParsedActivity {
-  sport: PlannedSport
+  sport: CompletedSport
   completedDate: string
   startTimeUtc: string
   durationSeconds: number | null

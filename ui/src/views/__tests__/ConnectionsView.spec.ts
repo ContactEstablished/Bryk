@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import ConnectionsView from '../ConnectionsView.vue'
-import { disconnectGarmin, disconnectWhoop, getConnections, getWhoopStatus } from '@/services/connections'
+import { disconnectConcept2, disconnectGarmin, disconnectWhoop, getConcept2Status, getConnections, getWhoopStatus, syncConcept2 } from '@/services/connections'
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ query: {} }),
@@ -9,6 +9,7 @@ vi.mock('vue-router', () => ({
 }))
 vi.mock('@/services/connections', async original => ({
   ...await original<typeof import('@/services/connections')>(),
+  getConcept2Status: vi.fn().mockResolvedValue(null), syncConcept2: vi.fn(), disconnectConcept2: vi.fn(),
   getConnections: vi.fn(), getWhoopStatus: vi.fn(), disconnectGarmin: vi.fn(), disconnectWhoop: vi.fn(),
 }))
 
@@ -35,6 +36,32 @@ it('puts Disconnect in the Connect slot until WHOOP is successfully disconnected
   await flushPromises()
   expect(actions()).toEqual(['Connect'])
   expect(card.get('button').attributes('disabled')).toBeUndefined()
+})
+
+it('enables Concept2 only when configured and syncs a linked Logbook', async () => {
+  vi.mocked(getConnections).mockResolvedValue({ providers: [{
+    key: 'concept2', name: 'Concept2 Logbook', category: 'Device', description: '', dataTypes: [],
+    status: 'available', accountName: null, lastSyncedAtUtc: null, importedActivities: 0, statusMessage: null,
+  }] })
+  const options = { global: { stubs: { AppShell: { template: '<main><slot /></main>' }, RouterLink: true } } }
+  vi.mocked(getConcept2Status).mockResolvedValue({ configured: false, connected: false })
+  const unconfigured = mount(ConnectionsView, options)
+  await flushPromises()
+  expect(unconfigured.get('[data-testid="concept2-connect"]').attributes('disabled')).toBeDefined()
+  unconfigured.unmount()
+  vi.mocked(getConcept2Status).mockResolvedValue({ configured: true, connected: true })
+  vi.mocked(syncConcept2).mockResolvedValue({ provider: 'concept2', from: '2026-11-25', to: '2026-12-01',
+    imported: 2, skipped: 1, failed: 0, activities: [] })
+  const linked = mount(ConnectionsView, options)
+  await flushPromises()
+  await linked.get('[data-testid="concept2-sync"]').trigger('click')
+  await flushPromises()
+  expect(linked.text()).toContain('2 imported · 1 already in Bryk')
+  vi.mocked(getConcept2Status).mockResolvedValue({ configured: true, connected: false })
+  await linked.get('[data-testid="concept2-disconnect"]').trigger('click')
+  await flushPromises()
+  expect(disconnectConcept2).toHaveBeenCalledOnce()
+  expect(linked.get('[data-testid="concept2-connect"]').attributes('disabled')).toBeUndefined()
 })
 
 it('disconnects Garmin and returns to its existing setup flow', async () => {

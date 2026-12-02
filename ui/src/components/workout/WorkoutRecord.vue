@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft } from 'lucide-vue-next'
-import AppShell from '@/components/layout/AppShell.vue'
+import { useRouter } from 'vue-router'
+import { workoutLocation } from '@/lib/workoutTabs'
 import { Button } from '@/components/ui/button'
 import MetricTile from '@/components/common/MetricTile.vue'
 import TypePill from '@/components/common/TypePill.vue'
 import { sportToPillKind } from '@/components/common/pills'
 import LogWorkoutForm from '@/components/training/LogWorkoutForm.vue'
 import { useTrainingStore } from '@/stores/training'
-import { useActivityFilesStore } from '@/stores/activityFiles'
+import { getWorkoutSource } from '@/services/activityFiles'
+import { getWorkout, getStructure } from '@/services/training'
+import type { ActivityFileSource } from '@/types/activityFiles'
 import { ApiError } from '@/services/api'
-import type { WorkoutStepResponse } from '@/types/training'
+import type { CompletedSport, WorkoutResponse, PlannedWorkoutResponse, WorkoutStepResponse } from '@/types/training'
 import type { WorkoutStreamsResponse } from '@/types/streams'
 import { getWorkoutStreams } from '@/services/streams'
 import { speedLabel } from '@/lib/workout/format'
@@ -21,12 +22,16 @@ import ZoneBars from '@/components/workout/ZoneBars.vue'
 import PeakCurve from '@/components/workout/PeakCurve.vue'
 import SplitsChart from '@/components/workout/SplitsChart.vue'
 
-const route = useRoute()
+const props = defineProps<{ workoutId: string; sport?: CompletedSport }>()
+const emit = defineEmits<{ saved: [] }>()
 const router = useRouter()
 const store = useTrainingStore()
-const activityFilesStore = useActivityFilesStore()
+const source = ref<ActivityFileSource | null>(null)
+const structure = ref<PlannedWorkoutResponse | null>(null)
+const workout = ref<WorkoutResponse | null>(null)
+const loading = ref(true)
+const readError = ref('')
 
-const id = computed(() => String(route.params.id))
 const editing = ref(false)
 const confirmingDelete = ref(false)
 const deleteError = ref<string | null>(null)
@@ -37,7 +42,8 @@ const hoverIndex = ref<number | null>(null)
 async function loadStreams() {
   streams.value = null
   try {
-    streams.value = await getWorkoutStreams(id.value)
+    const result = await getWorkoutStreams(props.workoutId)
+    if (result.isSimulated === false) streams.value = result
   } catch {
     // The visuals are extra: the page still works on totals alone.
     streams.value = null
@@ -45,23 +51,31 @@ async function loadStreams() {
 }
 
 async function load() {
-  void loadStreams()
-  await store.loadWorkout(id.value)
-  // The "from file" badge is a reverse lookup (ADR-0010 §4) — there is no field on the workout read.
-  await activityFilesStore.loadSource(id.value)
-  const w = store.currentWorkout
-  if (w?.plannedWorkoutId && w.trainingPlanId) {
-    await store.loadStructure(w.trainingPlanId, w.plannedWorkoutId)
+  loading.value = true
+  readError.value = ''
+  try {
+    const record = await getWorkout(props.workoutId)
+    if (props.sport && record.sport !== props.sport) {
+      readError.value = 'This workout belongs to another sport.'
+      return
+    }
+    workout.value = record
+    void loadStreams()
+    source.value = await getWorkoutSource(record.id).catch(() => null)
+    structure.value = record.plannedWorkoutId && record.trainingPlanId
+      ? await getStructure(record.trainingPlanId, record.plannedWorkoutId).catch(() => null) : null
+  } catch (error) {
+    readError.value = error instanceof ApiError && error.status === 404 ? 'Workout not found.' : 'Couldn’t load this workout.'
+  } finally {
+    loading.value = false
   }
 }
 
 onMounted(load)
 
-const workout = computed(() => store.currentWorkout)
-
 // Planned steps for this workout's linked structure (flattened, ordered).
 const plannedSteps = computed<WorkoutStepResponse[]>(() => {
-  const s = store.structure
+  const s = structure.value
   if (!s || !workout.value || s.id !== workout.value.plannedWorkoutId) return []
   return (s.blocks ?? [])
     .slice()
@@ -116,7 +130,7 @@ const splitEnds = computed<number[]>(() => {
   return ends.filter((_, i) => i < items.length - 1 && (i + 1) % every === 0)
 })
 
-// Strength sessions often store no avg HR; fall back to the simulated stream's mean.
+// Some sessions only have heart rate in the recorded samples.
 const streamAvgHr = computed(() => {
   const hr = streams.value?.samples.heartRate
   return hr?.length ? Math.round(hr.reduce((a, b) => a + b, 0) / hr.length) : null
@@ -188,15 +202,16 @@ function stepLabel(s: WorkoutStepResponse, index: number): string {
   return s.title || s.intent || `Step ${index}`
 }
 
-async function onSaved() {
+async function onSaved(updated: WorkoutResponse) {
   editing.value = false
-  await load()
+  await router.replace(workoutLocation(updated))
+  emit('saved')
 }
 
 async function confirmDelete() {
   deleteError.value = null
   try {
-    await store.deleteWorkout(id.value)
+    await store.deleteWorkout(props.workoutId)
     await router.push('/workouts')
   } catch (e) {
     confirmingDelete.value = false
@@ -207,21 +222,14 @@ async function confirmDelete() {
 </script>
 
 <template>
-  <AppShell title="Workout" subtitle="The full picture of a completed session.">
     <div class="mx-auto w-full max-w-5xl space-y-5">
-      <RouterLink
-        to="/workouts"
-        class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft :size="14" /> Back to workouts
-      </RouterLink>
-
-      <p v-if="store.loadingCurrent && !workout" class="card-surface p-6 text-sm text-muted-foreground">
+      <p v-if="loading && !workout" class="card-surface p-6 text-sm text-muted-foreground">
         Loading…
       </p>
 
       <p v-else-if="!workout" class="card-surface p-6 text-sm text-muted-foreground">
-        Workout not found.
+        {{ readError }}
+        <button type="button" class="underline" @click="load">Retry</button>
       </p>
 
       <template v-else>
@@ -230,9 +238,9 @@ async function confirmDelete() {
           <div class="flex items-center gap-3">
             <TypePill :kind="sportToPillKind(workout.sport)">{{ workout.sport }}</TypePill>
             <span
-              v-if="activityFilesStore.source"
+              v-if="source"
               class="rounded border border-border px-1.5 py-px text-[11px] font-medium text-muted-foreground"
-              :title="activityFilesStore.source.fileName"
+              :title="source.fileName"
             >
               from file
             </span>
@@ -297,6 +305,7 @@ async function confirmDelete() {
         <!-- Metric strip -->
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <MetricTile label="Load" :value="workout.effectiveLoad" unit="TSS" />
+          <MetricTile v-if="workout.whoopWorkoutStrain != null" label="WHOOP workout strain" :value="workout.whoopWorkoutStrain.toFixed(1)" unit="/ 21" />
           <MetricTile label="Duration" :value="formatDuration(workout.actualDurationSeconds)" />
           <MetricTile v-if="workout.actualDistanceMeters" label="Distance" :value="formatDistance(workout.actualDistanceMeters)" />
           <MetricTile
@@ -306,7 +315,7 @@ async function confirmDelete() {
             :unit="speedTile.unit"
           />
           <MetricTile label="Avg HR" :value="workout.avgHr ?? streamAvgHr" unit="bpm" />
-          <MetricTile v-if="streams" label="Max HR" :value="workout.maxHr ?? streams.summary.maxHr" unit="bpm" />
+          <MetricTile v-if="(workout.maxHr ?? streams?.summary.maxHr) != null" label="Max HR" :value="workout.maxHr ?? streams?.summary.maxHr" unit="bpm" />
           <MetricTile
             v-if="streams?.summary.normalizedPower != null"
             label="Norm. power"
@@ -419,5 +428,4 @@ async function confirmDelete() {
         </div>
       </template>
     </div>
-  </AppShell>
 </template>

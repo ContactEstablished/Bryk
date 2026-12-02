@@ -69,6 +69,23 @@ public class WellnessService(
         return Map(entity);
     }
 
+    public async Task<WellnessEntryResponse> SetFeelingAsync(DateOnly date, int score, CancellationToken ct = default)
+    {
+        if (date == default || date > DateOnly.FromDateTime(DateTime.UtcNow) || score is < 1 or > 10)
+            throw new Exceptions.ValidationException(["Choose a date through today and a feeling score from 1 to 10."]);
+
+        var athlete = currentUser.GetCurrentAthleteId();
+        var row = await wellnessRepo.GetByAthleteAndDateTrackedAsync(athlete, date, ct);
+        if (row is null)
+        {
+            row = new DailyWellness { Id = Guid.NewGuid(), AthleteId = athlete, Date = date };
+            await wellnessRepo.AddAsync(row, ct);
+        }
+        row.FeelingScore = score;
+        await unitOfWork.SaveChangesAsync(ct);
+        return Map(row);
+    }
+
     public async Task<IReadOnlyList<WellnessEntryResponse>> GetRangeAsync(DateOnly? from, DateOnly? to, CancellationToken ct = default)
     {
         await rangeValidator.ValidateOrThrowAsync(new WellnessRangeRequest { From = from, To = to }, ct);
@@ -94,6 +111,9 @@ public class WellnessService(
     private static WellnessEntryResponse Map(DailyWellness w) => new()
     {
         Id = w.Id,
+        WhoopDayStrain = w.WhoopDayStrain,
+        SkinTempCelsius = w.SkinTempCelsius,
+        FeelingScore = w.FeelingScore,
         Date = w.Date,
         SleepHours = w.SleepHours,
         SleepQuality = w.SleepQuality,

@@ -40,3 +40,20 @@ export interface ProfileGoalsResponse {
   events: EventResponse[]
   goals: GoalResponse[]
 }
+
+// Mirrors Bryk.Application.Events.RaceReadinessResponse (GET /events/{id}/readiness).
+export interface RaceReadinessLeg {
+  sport: 'Swim' | 'Bike' | 'Run'
+  raceMeters: number
+  targetMeters: number
+  longestMeters: number | null
+  longestDate: string | null
+  readiness: number
+}
+
+export interface RaceReadinessResponse {
+  eventId: string
+  windowDays: number
+  unitSystem: 'Metric' | 'Imperial'
+  legs: RaceReadinessLeg[]
+}

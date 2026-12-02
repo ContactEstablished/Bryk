@@ -122,6 +122,33 @@ public class CoachProposalParserTests
 
         CoachProposalParser.Parse(raw, week).Proposals.Should().HaveCount(CoachProposalParser.MaxProposals);
     }
+
+    [Fact]
+    public void Analysis_IsParsed_AndAnUnknownRecoveryCallIsDropped()
+    {
+        var raw = """
+            {"headline":"h","summary":"s","proposals":[],
+             "analysis":{"overview":"You hit 5 of 6.","strengths":["Long rides are landing."," "],"workOn":["Swim more."],
+                         "recoveryCall":"Ease-off","recovery":"Take Monday easy.","raceOutlook":""}}
+            """;
+
+        var a = CoachProposalParser.Parse(raw, Week()).Analysis!;
+
+        a.Overview.Should().Be("You hit 5 of 6.");
+        a.Strengths.Should().Equal("Long rides are landing.");
+        a.WorkOn.Should().Equal("Swim more.");
+        a.RecoveryCall.Should().Be("ease off");
+        a.Recovery.Should().Be("Take Monday easy.");
+        a.RaceOutlook.Should().BeNull();
+
+        CoachProposalParser.Parse(raw.Replace("Ease-off", "sprint"), Week()).Analysis!.RecoveryCall.Should().BeNull();
+    }
+
+    [Fact]
+    public void Analysis_IsOptional()
+    {
+        CoachProposalParser.Parse(Reply(""), Week()).Analysis.Should().BeNull();
+    }
 }
 
 public class CoachWindowsTests

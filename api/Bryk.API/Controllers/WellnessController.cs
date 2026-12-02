@@ -57,4 +57,11 @@ public class WellnessController(IWellnessService wellnessService) : ControllerBa
         WellnessSummaryResponse result = await wellnessService.GetSummaryAsync(cancellationToken);
         return Ok(result);
     }
+
+    [HttpPut("{date:datetime}/feeling")]
+    public async Task<IActionResult> SetFeelingAsync(DateOnly date, [FromBody] int score, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid) return BadRequest(ModelState);
+        return Ok(await wellnessService.SetFeelingAsync(date, score, cancellationToken));
+    }
 }

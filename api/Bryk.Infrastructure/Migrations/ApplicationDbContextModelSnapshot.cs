@@ -260,6 +260,9 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
+                    b.Property<int?>("FeelingScore")
+                        .HasColumnType("int");
+
                     b.Property<int?>("HrvMs")
                         .HasColumnType("int");
 
@@ -269,6 +272,10 @@ namespace Bryk.Infrastructure.Migrations
 
                     b.Property<int?>("RestingHr")
                         .HasColumnType("int");
+
+                    b.Property<decimal?>("SkinTempCelsius")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
 
                     b.Property<decimal?>("SleepHours")
                         .HasPrecision(4, 2)
@@ -292,6 +299,10 @@ namespace Bryk.Infrastructure.Migrations
                     b.Property<decimal?>("WeightKg")
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal?>("WhoopDayStrain")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
 
                     b.HasKey("Id");
 
@@ -563,6 +574,10 @@ namespace Bryk.Infrastructure.Migrations
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("WhoopWorkoutStrain")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
 
                     b.HasKey("Id");
 

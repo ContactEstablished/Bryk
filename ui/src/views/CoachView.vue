@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   ArrowLeftRight,
   Bike,
@@ -44,6 +44,27 @@ function isoWeek(iso: string): number {
 }
 
 const review = computed(() => coach.review)
+const analysis = computed(() => review.value?.analysis ?? null)
+
+// "push" reads as go, "rest" as stop; the word always shows, the colour only reinforces it.
+const recoveryChip: Record<string, string> = {
+  push: 'bg-good/15 text-good',
+  steady: 'bg-brand/12 text-brand-text',
+  'ease off': 'bg-warn/15 text-warn',
+  rest: 'bg-bad/15 text-bad',
+}
+
+// The dashboard's "Read more" lands on #analysis; the section only exists once the review has loaded.
+const route = useRoute()
+watch(
+  () => [analysis.value, coach.running] as const,
+  async ([a, running]) => {
+    if (!a || running || route.hash !== '#analysis') return
+    await nextTick()
+    document.getElementById('analysis')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  },
+  { immediate: true },
+)
 const plan = computed(() => review.value?.planWeek)
 const ev = computed(() => review.value?.evidence)
 
@@ -447,6 +468,55 @@ function viewInCalendar() {
                   <span class="font-mono">{{ six.acwr }} <span v-if="six.band" :class="six.band.cls">{{ six.band.text }}</span></span>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <!-- The coach's read on the athlete (prose; the dashboard teaser links here) -->
+          <section
+            v-if="analysis"
+            id="analysis"
+            class="flex scroll-mt-24 flex-col gap-5 rounded-[14px] border border-border bg-surface p-6"
+            data-testid="coach-analysis"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-base font-semibold">Coach's analysis</h2>
+              <span
+                v-if="analysis.recoveryCall"
+                class="rounded-full px-2.5 py-1 text-[12px] font-semibold capitalize"
+                :class="recoveryChip[analysis.recoveryCall]"
+                data-testid="coach-recovery-call"
+              >
+                {{ analysis.recoveryCall }}
+              </span>
+            </div>
+            <p v-if="analysis.overview" class="max-w-[72ch] text-[15px] leading-[1.6] text-pretty">{{ analysis.overview }}</p>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div v-if="analysis.strengths.length" class="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-4">
+                <div class="text-[13px] font-semibold text-good">Going well</div>
+                <ul class="flex flex-col gap-2 text-sm leading-normal text-text-2">
+                  <li v-for="(t, i) in analysis.strengths" :key="i" class="flex gap-2">
+                    <Check :size="15" class="mt-0.5 shrink-0 text-good" aria-hidden="true" />{{ t }}
+                  </li>
+                </ul>
+              </div>
+              <div v-if="analysis.workOn.length" class="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-4">
+                <div class="text-[13px] font-semibold text-warn">Work on</div>
+                <ul class="flex flex-col gap-2 text-sm leading-normal text-text-2">
+                  <li v-for="(t, i) in analysis.workOn" :key="i" class="flex gap-2">
+                    <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-warn" aria-hidden="true" />{{ t }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div v-if="analysis.recovery" class="flex flex-col gap-1">
+              <div class="text-[13px] font-semibold">Recovery</div>
+              <p class="max-w-[72ch] text-sm leading-normal text-pretty text-text-2">{{ analysis.recovery }}</p>
+            </div>
+            <div v-if="analysis.raceOutlook" class="flex flex-col gap-1">
+              <div class="text-[13px] font-semibold">Race outlook</div>
+              <p class="max-w-[72ch] text-sm leading-normal text-pretty text-text-2">{{ analysis.raceOutlook }}</p>
             </div>
           </section>
 

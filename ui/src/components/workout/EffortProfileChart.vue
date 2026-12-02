@@ -110,7 +110,7 @@ const series = computed<Series[]>(() => {
       data: s.cadence,
       lo,
       hi,
-      format: (v) => ({ value: String(Math.round(v)), unit: props.sport === 'Run' ? 'spm' : 'rpm' }),
+      format: (v) => ({ value: String(Math.round(v)), unit: ['Run', 'Walking', 'Swim', 'Rowing'].includes(props.sport) ? 'spm' : 'rpm' }),
     })
   }
   return out

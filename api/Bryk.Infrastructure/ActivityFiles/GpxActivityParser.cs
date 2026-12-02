@@ -77,7 +77,7 @@ public class GpxActivityParser : IActivityFileParser
             var startTimeUtc = raw[0].Time;
             var sport = ResolveSport(trackType);
 
-            // Pass 2 — elapsed seconds + running haversine distance + per-sample pace (Run/Swim only).
+            // Pass 2 — elapsed seconds, cumulative haversine distance and sport-specific pace.
             var samples = new List<ActivitySample>(raw.Count);
             var totalDistanceMeters = 0d;
             for (var i = 0; i < raw.Count; i++)
@@ -90,10 +90,10 @@ public class GpxActivityParser : IActivityFileParser
                     var segmentMeters = Haversine(raw[i - 1].Lat, raw[i - 1].Lon, raw[i].Lat, raw[i].Lon);
                     totalDistanceMeters += segmentMeters;
 
-                    if ((sport == Sport.Run || sport == Sport.Swim) && segmentMeters > 0)
+                    if (sport is (Sport.Run or Sport.Walking or Sport.Swim) && segmentMeters > 0)
                     {
                         var deltaSeconds = (raw[i].Time - raw[i - 1].Time).TotalSeconds;
-                        var unit = sport == Sport.Run ? 1000d : 100d;
+                        var unit = sport == Sport.Swim ? 100d : 1000d;
                         pace = (int)Math.Round(deltaSeconds / (segmentMeters / unit));
                     }
                 }
@@ -128,6 +128,14 @@ public class GpxActivityParser : IActivityFileParser
                 || trackType.Contains("cycl", StringComparison.OrdinalIgnoreCase)
                 || trackType.Contains("ride", StringComparison.OrdinalIgnoreCase)) return Sport.Bike;
             if (trackType.Contains("swim", StringComparison.OrdinalIgnoreCase)) return Sport.Swim;
+            switch (trackType.Trim().ToLowerInvariant())
+            {
+                case "walking" or "walk": return Sport.Walking;
+                case "strength" or "strength training" or "strength_training": return Sport.Strength;
+                case "yoga": return Sport.Yoga;
+                case "pilates": return Sport.Pilates;
+                case "rowing": return Sport.Rowing;
+            }
         }
 
         return Sport.Run;
@@ -147,13 +155,13 @@ public class GpxActivityParser : IActivityFileParser
 
     private static int? ResolvePace(Sport sport, int? durationSeconds, int? distanceMeters)
     {
-        if ((sport != Sport.Run && sport != Sport.Swim) || durationSeconds is not { } dur || dur <= 0
+        if (sport is not (Sport.Run or Sport.Walking or Sport.Swim) || durationSeconds is not { } dur || dur <= 0
             || distanceMeters is not { } dist || dist <= 0)
         {
             return null;
         }
 
-        var unit = sport == Sport.Run ? 1000d : 100d;
+        var unit = sport == Sport.Swim ? 100d : 1000d;
         return (int)Math.Round(dur / (dist / unit));
     }
 

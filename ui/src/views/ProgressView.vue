@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import AppShell from '@/components/layout/AppShell.vue'
 import MetricTile from '@/components/common/MetricTile.vue'
+import WhoopStrainCard from '@/components/dashboard/WhoopStrainCard.vue'
 import PmcChartSection from '@/components/charts/PmcChartSection.vue'
 import LoadChartSection from '@/components/charts/LoadChartSection.vue'
 import TimeInZoneSection from '@/components/analytics/TimeInZoneSection.vue'
@@ -83,6 +84,7 @@ const acwrInBand = computed(() => {
       </MetricTile>
     </div>
 
+    <WhoopStrainCard id="whoop-strain" :days="30" />
     <LoadChartSection v-model="weeks" />
     <PmcChartSection v-model="pmcRange" />
     <TimeInZoneSection v-model="sport" />

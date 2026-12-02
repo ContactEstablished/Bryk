@@ -212,6 +212,7 @@ public class WorkoutService(
         ActualDistanceMeters = w.ActualDistanceMeters,
         AvgHr = w.AvgHr,
         MaxHr = w.MaxHr,
+        WhoopWorkoutStrain = w.WhoopWorkoutStrain,
         ComputedLoad = w.ComputedLoad,
         LoadOverride = w.LoadOverride,
         EffectiveLoad = w.LoadOverride ?? w.ComputedLoad,

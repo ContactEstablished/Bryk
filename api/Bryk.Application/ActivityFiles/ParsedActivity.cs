@@ -20,7 +20,7 @@ namespace Bryk.Application.ActivityFiles;
 ///    totals); otherwise derive from the last sample's <see cref="ActivitySample.ElapsedSeconds"/> / a
 ///    summed great-circle distance.
 /// 4. AvgPace = DurationSeconds / (DistanceMeters / unit), rounded to the nearest int, only when Sport is
-///    Run or Swim and both are &gt; 0; null otherwise. Unit is 1000 (m, Run) or 100 (m, Swim) — the same
+///    Run, Walking or Swim and both are &gt; 0; null otherwise. Unit is 1000 (m, Run/Walking) or 100 (m, Swim) — the same
 ///    convention as <see cref="Analytics.AnalyticsService"/>'s session-pace calculation.
 /// 5. Zero retained samples → throw <see cref="Exceptions.ValidationException"/> with a single
 ///    <c>"File: The file contains no track data."</c> message.
@@ -33,7 +33,7 @@ namespace Bryk.Application.ActivityFiles;
 /// value's UTC calendar date. No timezone handling in v1 — a Phase 21 candidate, not implemented here.
 /// </param>
 /// <param name="AvgPace">
-/// Seconds per km (Run) or per 100 m (Swim); null for Bike/Strength/Triathlon (rule 4 above).
+/// Seconds per km (Run/Walking) or per 100 m (Swim); null for other sports (rule 4 above).
 /// </param>
 public sealed record ParsedActivity(
     Sport Sport,

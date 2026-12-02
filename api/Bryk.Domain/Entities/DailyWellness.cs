@@ -23,6 +23,7 @@ public class DailyWellness : IAuditable
     public int? RestingHr { get; set; }
     public decimal? WeightKg { get; set; }
     public int? Soreness { get; set; }
+    public int? FeelingScore { get; set; }
     public int? HrvMs { get; set; }
     public string? Notes { get; set; }
 
@@ -31,6 +32,8 @@ public class DailyWellness : IAuditable
     public int? SleepScore { get; set; }
     public int? Steps { get; set; }
     public int? CaloriesBurned { get; set; }
+    public decimal? WhoopDayStrain { get; set; }
+    public decimal? SkinTempCelsius { get; set; }
     public int? AvgHr { get; set; }
 
     public DateTime CreatedAt { get; set; }

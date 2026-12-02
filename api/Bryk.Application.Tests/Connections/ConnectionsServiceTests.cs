@@ -42,7 +42,8 @@ public class ConnectionsServiceTests : IDisposable
         garmin.AccountName.Should().Be("Matt");
         garmin.ImportedActivities.Should().Be(1);
         garmin.LastSyncedAtUtc.Should().Be(new DateTime(2026, 11, 27, 8, 0, 0));
-        result.Providers.Where(p => p.Key != "garmin").Should().OnlyContain(p => p.Status == "coming_soon");
+        result.Providers.Single(p => p.Key == "concept2").Status.Should().Be("available");
+        result.Providers.Where(p => p.Key is not ("garmin" or "concept2")).Should().OnlyContain(p => p.Status == "coming_soon");
         result.Providers.Select(p => p.Key).Should().Contain(["strava", "whoop", "coros", "amazfit", "apple-health", "trainingpeaks"]);
     }
 

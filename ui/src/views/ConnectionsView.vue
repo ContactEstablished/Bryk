@@ -10,6 +10,11 @@ import AppShell from "@/components/layout/AppShell.vue";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/services/api";
 import {
+  concept2AuthorizeUrl,
+  disconnectConcept2,
+  getConcept2Status,
+  syncConcept2,
+  type Concept2Status,
   disconnectGarmin,
   disconnectWhoop,
   getConnections,
@@ -37,6 +42,10 @@ const showSetup = ref(false);
 // WHOOP: real OAuth. Its card status comes from the API's WHOOP endpoints, not the catalogue.
 const route = useRoute();
 const router = useRouter();
+const concept2 = ref<Concept2Status | null>(null);
+const concept2Busy = ref<"sync" | "disconnect" | null>(null);
+const concept2Message = ref("");
+const concept2Result = ref<ConnectionSyncResponse | null>(null);
 const whoop = ref<WhoopStatus | null>(null);
 const whoopSyncing = ref(false);
 const whoopDisconnecting = ref(false);
@@ -55,6 +64,7 @@ const brand: Record<
   string,
   { mark: string; bg: string; fg: string; logo?: string }
 > = {
+  concept2: { mark: "C2", bg: "#000", fg: "#B8BE14", logo: "/brands/concept2.svg" },
   garmin: { mark: "G", bg: "#007CC3", fg: "#fff", logo: "/brands/garmin.png" },
   strava: { mark: "S", bg: "#FC4C02", fg: "#fff", logo: "/brands/strava.png" },
   "apple-health": {
@@ -103,14 +113,21 @@ const soon = computed(
 async function load() {
   loadError.value = null;
   try {
-    const [list, status] = await Promise.all([
+    const [list, status, logbook] = await Promise.all([
       getConnections(),
       getWhoopStatus().catch(() => null),
+      getConcept2Status().catch(() => null),
     ]);
     whoop.value = status;
-    providers.value = list.providers.map((p) =>
-      p.key === "whoop" && status ? withWhoop(p, status) : p,
-    );
+    concept2.value = logbook;
+    providers.value = list.providers.map((p) => {
+      if (p.key === "concept2") return {
+        ...p, status: logbook?.connected ? "connected" : "available",
+        statusMessage: !logbook ? "Could not check your Logbook connection." :
+          logbook.configured ? null : "Concept2 app setup is incomplete.",
+      };
+      return p.key === "whoop" && status ? withWhoop(p, status) : p;
+    });
   } catch {
     loadError.value = "Could not load connections.";
     providers.value = [];
@@ -129,6 +146,26 @@ function withWhoop(p: ConnectionProvider, s: WhoopStatus): ConnectionProvider {
       ? s.statusMessage
       : "WHOOP app keys aren't set on the API yet (Whoop:ClientId / ClientSecret / RedirectUri).",
   };
+}
+
+function connectConcept2() {
+  window.location.assign(concept2AuthorizeUrl);
+}
+
+async function actOnConcept2(action: "sync" | "disconnect") {
+  if (concept2Busy.value) return;
+  concept2Busy.value = action;
+  concept2Message.value = "";
+  concept2Result.value = null;
+  try {
+    if (action === "sync") concept2Result.value = await syncConcept2();
+    else await disconnectConcept2();
+    await load();
+  } catch {
+    concept2Message.value = action === "sync" ? "Could not sync Concept2. Try again or reconnect your Logbook." : "Could not disconnect Concept2.";
+  } finally {
+    concept2Busy.value = null;
+  }
 }
 
 function connectWhoop() {
@@ -232,6 +269,17 @@ function when(local: string | null): string {
 onMounted(load);
 // Back from WHOOP's consent screen: /connections?whoop=connected | error&reason=…
 onMounted(() => {
+  const logbook = route.query.concept2;
+  if (typeof logbook === "string") {
+    const messages: Record<string, string> = {
+      connected: "Concept2 connected. Select Sync last 7 days to import your workouts.",
+      denied: "Concept2 access was declined.",
+      invalid_state: "This sign-in link expired. Select Connect to start again.",
+    };
+    concept2Message.value = messages[logbook] ?? "Concept2 could not complete sign-in. Try connecting again.";
+    const { concept2: _flag, ...rest } = route.query;
+    router.replace({ query: rest });
+  }
   const flag = route.query.whoop;
   if (flag === "connected") {
     whoopNotice.value = { ok: true, text: "WHOOP connected. Pull your last 7 days with Sync." };
@@ -322,7 +370,7 @@ onMounted(() => {
                     : "sign in with your WHOOP account"
                 }}
               </p>
-              <p v-else class="mt-2 font-mono text-[11px] text-muted-foreground">
+              <p v-else-if="p.key === 'garmin'" class="mt-2 font-mono text-[11px] text-muted-foreground">
                 <template v-if="p.accountName">{{ p.accountName }} · </template>
                 {{ p.importedActivities }} activities imported · last sync
                 {{ relative(p.lastSyncedAtUtc) }}
@@ -346,6 +394,17 @@ onMounted(() => {
               @connect="connectWhoop"
               @disconnect="onWhoopDisconnect"
               @sync="onWhoopSync"
+            />
+            <ConnectionActions
+              v-else-if="p.key === 'concept2'"
+              provider="concept2"
+              :connected="!!concept2?.connected"
+              :connect-disabled="!concept2?.configured"
+              :syncing="concept2Busy === 'sync'"
+              :disconnecting="concept2Busy === 'disconnect'"
+              @connect="connectConcept2"
+              @disconnect="actOnConcept2('disconnect')"
+              @sync="actOnConcept2('sync')"
             />
             <ConnectionActions
               v-else-if="p.key === 'garmin'"
@@ -404,6 +463,18 @@ onMounted(() => {
             {{ whoopError }}
           </p>
 
+          <div v-if="p.key === 'concept2'" aria-live="polite" class="text-sm">
+            <p v-if="concept2Message" class="mt-3">{{ concept2Message }}</p>
+            <div v-if="concept2Result" class="mt-4 border-t border-border pt-4">
+              <p>{{ concept2Result.imported }} imported · {{ concept2Result.skipped }} already in Bryk · {{ concept2Result.failed }} unsupported or incomplete</p>
+              <ul class="mt-2 space-y-1">
+                <li v-for="a in concept2Result.activities" :key="a.externalId">
+                  <RouterLink v-if="a.workoutId" :to="`/workouts/${a.workoutId}`" class="text-primary-hi">{{ a.name }}</RouterLink>
+                  <span v-else>{{ a.type }}</span> · {{ a.message }}
+                </li>
+              </ul>
+            </div>
+          </div>
           <!-- WHOOP sync result -->
           <div
             v-if="p.key === 'whoop' && whoopResult"

@@ -31,6 +31,14 @@ public static class CoachPrompt
         {
           "headline": "one sentence, at most 12 words, how training is going",
           "summary": "2-4 short sentences in plain English that reference the actual numbers",
+          "analysis": {
+            "overview": "4-6 sentences: how the athlete actually did this week and how it fits the last six weeks: consistency, load vs plan, which sessions landed and which slipped, and the fitness trend",
+            "strengths": ["2-3 items, one sentence each: what is going well or where the athlete could excel, citing the evidence"],
+            "workOn": ["2-3 items, one sentence each: specific, actionable things to work on, citing the evidence"],
+            "recoveryCall": "one of: push | steady | ease off | rest",
+            "recovery": "2-3 sentences: does the athlete need rest or an easier few days, and when; tie it to sleep, HRV, resting HR, soreness, form (TSB) and ACWR",
+            "raceOutlook": "1-2 sentences on where this leaves them for the nearest A race (weeks out), or null if there is none"
+          },
           "proposals": [
             {
               "type": "move | shorten | extend | remove | swap",
@@ -44,6 +52,9 @@ public static class CoachPrompt
             }
           ]
         }
+
+        The analysis is a coach's honest read of the athlete, not a list of the proposals: say what went well,
+        what didn't, and why it matters. Be direct and encouraging without flattery.
 
         Rules: propose 3 to 5 changes, and no more than two of the same type (consider moving or swapping
         a hard session that sits right after another hard day, or a rest day where the week is crowded); use only ids that appear in planWeek; each session at most once

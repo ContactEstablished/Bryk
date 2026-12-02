@@ -1,6 +1,6 @@
 import { apiFetch } from '@/services/api'
 import type { EventDto } from '@/types/onboarding'
-import type { EventResponse } from '@/types/profile'
+import type { EventResponse, RaceReadinessResponse } from '@/types/profile'
 
 export async function createEvent(data: EventDto): Promise<EventResponse> {
   const result = await apiFetch<EventResponse>('/events', {
@@ -29,4 +29,12 @@ export async function updateEvent(
 
 export async function deleteEvent(id: string): Promise<void> {
   await apiFetch<void>(`/events/${id}`, { method: 'DELETE' })
+}
+
+export async function getEventReadiness(id: string): Promise<RaceReadinessResponse> {
+  const result = await apiFetch<RaceReadinessResponse>(`/events/${id}/readiness`)
+  if (result === null) {
+    throw new Error(`Unexpected empty response from /events/${id}/readiness`)
+  }
+  return result
 }

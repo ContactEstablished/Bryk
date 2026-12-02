@@ -8,6 +8,7 @@ import {
   Target,
   User,
   Gauge,
+  HeartPulse,
   CalendarDays,
   CalendarRange,
   Cable,
@@ -45,6 +46,7 @@ onMounted(() => {
 
 const trainItems: NavItem[] = [
   { icon: Home, label: 'Dashboard', to: '/', routeName: 'home' },
+  { icon: HeartPulse, label: 'Daily Vitals', to: '/vitals', routeName: 'vitals' },
   { icon: Sparkles, label: 'Coach', to: '/coach', routeName: 'coach', badge: () => coachStore.pendingCount },
   { icon: Gauge, label: 'Zones', to: '/zones', routeName: 'zones' },
   { icon: CalendarRange, label: 'Training', to: '/plans', routeName: 'plans' },
@@ -72,6 +74,7 @@ const initials = computed(() => {
 })
 
 function isActive(item: NavItem): boolean {
+  if (item.routeName === 'workouts' && route.path.startsWith('/workouts/')) return true
   return item.routeName != null && route.name === item.routeName
 }
 

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import WorkoutsView from '@/views/WorkoutsView.vue'
@@ -79,6 +80,9 @@ describe('WorkoutsView', () => {
     expect(wrapper.text()).toContain('Bike')
     expect(wrapper.text()).toContain('Run')
     expect(wrapper.text()).toContain('80 TSS')
+    const links = wrapper.findAllComponents(RouterLinkStub).map(link => link.props('to'))
+    expect(links).toContainEqual({ path: '/workouts/cycling', query: { workout: 'a', date: '2026-06-10' } })
+    expect(links).toContainEqual({ path: '/workouts/running', query: { workout: 'b', date: '2026-06-10' } })
 
     wrapper.unmount()
   })
@@ -91,8 +95,26 @@ describe('WorkoutsView', () => {
     wrapper.unmount()
   })
 
+  it('shows a sport filter as soon as that sport enters the list and keeps the sport tabs visible', async () => {
+    const run = makeWorkout({ id: 'a', sport: 'Run' })
+    const row = makeWorkout({ id: 'b', sport: 'Rowing' })
+    const wrapper = mountView({ workouts: [run, row] })
+    const store = useTrainingStore()
+    const filters = () => wrapper.findAll('button[aria-pressed]').map(button => button.text())
+    expect(filters()).toEqual(['All', 'Run', 'Rowing'])
+    expect(wrapper.get('nav[aria-label="Workout views"]').text()).toContain('Swimming')
+
+    store.workouts = [run, row, makeWorkout({ id: 'c', sport: 'SkiErg' }), makeWorkout({ id: 'd', sport: 'Run' })]
+    await nextTick()
+    expect(filters()).toEqual(['All', 'Run', 'Rowing', 'SkiErg'])
+    store.workouts = []
+    await nextTick()
+    expect(filters()).toEqual(['All'])
+    wrapper.unmount()
+  })
+
   it('reloads page 1 when a sport filter is selected', async () => {
-    const wrapper = mountView({ workouts: [], workoutsHasMore: false })
+    const wrapper = mountView({ workouts: [makeWorkout({ id: 'a', sport: 'Bike' })], workoutsHasMore: false })
     const store = useTrainingStore()
 
     const bikeBtn = wrapper.findAll('button').find((b) => b.text().includes('Bike'))

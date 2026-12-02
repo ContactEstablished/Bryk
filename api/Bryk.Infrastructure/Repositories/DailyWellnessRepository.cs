@@ -31,6 +31,7 @@ public class DailyWellnessRepository(ApplicationDbContext db) : IDailyWellnessRe
 
     public void Update(DailyWellness entity)
     {
-        db.DailyWellness.Update(entity);
+        // Preserve concurrent edits to other columns when a tracked row has only one changed field.
+        if (db.Entry(entity).State == EntityState.Detached) db.DailyWellness.Update(entity);
     }
 }

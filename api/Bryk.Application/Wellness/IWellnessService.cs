@@ -14,6 +14,7 @@ public interface IWellnessService
     /// second one. 400 on an invalid date or an out-of-range/all-null body.
     /// </summary>
     Task<WellnessEntryResponse> UpsertAsync(DateOnly date, WellnessEntryRequest request, CancellationToken ct = default);
+    Task<WellnessEntryResponse> SetFeelingAsync(DateOnly date, int score, CancellationToken ct = default);
 
     /// <summary>
     /// The athlete's entries in <c>[from, to]</c>, sparse and ascending by date. Both bounds are

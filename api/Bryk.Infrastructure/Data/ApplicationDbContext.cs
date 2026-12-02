@@ -163,6 +163,7 @@ public class ApplicationDbContext : DbContext
 
             // Execution actuals (ADR-0005 §4).
             entity.Property(e => e.ComputedLoad).HasPrecision(7, 2);
+            entity.Property(e => e.WhoopWorkoutStrain).HasPrecision(3, 1);
             entity.Property(e => e.LoadOverride).HasPrecision(7, 2);
             entity.Property(e => e.Rpe).HasPrecision(3, 1);
             entity.Property(e => e.Notes).HasMaxLength(2000);
@@ -256,6 +257,8 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.SleepHours).HasPrecision(4, 2);
+            entity.Property(e => e.WhoopDayStrain).HasPrecision(3, 1);
+            entity.Property(e => e.SkinTempCelsius).HasPrecision(4, 2);
             entity.Property(e => e.WeightKg).HasPrecision(5, 2);
             entity.Property(e => e.Notes).HasMaxLength(1000);
 

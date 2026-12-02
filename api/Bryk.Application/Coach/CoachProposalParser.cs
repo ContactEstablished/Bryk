@@ -15,7 +15,7 @@ public static class CoachProposalParser
     private const int MinDuration = 10;
     private const int MaxDuration = 360;
 
-    public sealed record Result(string Headline, string Summary, IReadOnlyList<CoachProposalDto> Proposals);
+    public sealed record Result(string Headline, string Summary, IReadOnlyList<CoachProposalDto> Proposals, CoachAnalysisDto? Analysis = null);
 
     public static Result Parse(string raw, CoachPlanWeekDto week)
     {
@@ -48,7 +48,30 @@ public static class CoachProposalParser
             }
         }
 
-        return new Result(headline ?? string.Empty, summary ?? string.Empty, proposals);
+        return new Result(headline ?? string.Empty, summary ?? string.Empty, proposals, ParseAnalysis(root));
+    }
+
+    /// <summary>The prose analysis. Optional: a reply without one still yields a usable review.</summary>
+    public static CoachAnalysisDto? ParseAnalysis(JsonElement root)
+    {
+        if (!root.TryGetProperty("analysis", out var a) || a.ValueKind != JsonValueKind.Object) return null;
+
+        static List<string> Items(JsonElement e, string name) =>
+            GetStrings(e, name).Select(x => Clip(x, 400)!).Where(x => x.Length > 0).Take(4).ToList();
+
+        var call = GetString(a, "recoveryCall")?.Trim().ToLowerInvariant().Replace('-', ' ');
+        var analysis = new CoachAnalysisDto
+        {
+            Overview = Clip(GetString(a, "overview"), 1500) ?? string.Empty,
+            Strengths = Items(a, "strengths"),
+            WorkOn = Items(a, "workOn"),
+            RecoveryCall = call is not null && CoachRecoveryCalls.All.Contains(call) ? call : null,
+            Recovery = Clip(GetString(a, "recovery"), 800) ?? string.Empty,
+            RaceOutlook = Clip(GetString(a, "raceOutlook"), 500) is { Length: > 0 } r ? r : null,
+        };
+        return analysis.Overview.Length == 0 && analysis.Strengths.Count == 0 && analysis.WorkOn.Count == 0 && analysis.Recovery.Length == 0
+            ? null
+            : analysis;
     }
 
     private static CoachProposalDto? TryBuild(

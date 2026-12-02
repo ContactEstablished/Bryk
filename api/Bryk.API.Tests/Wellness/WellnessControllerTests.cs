@@ -32,6 +32,23 @@ public class WellnessControllerTests
     private static string Url(DateOnly date) => $"/api/v1/wellness/{date:yyyy-MM-dd}";
 
     [Fact]
+    public async Task Feeling_IsEditableAndIndependentOfOtherWellnessFields()
+    {
+        await using var factory = new BrykWebApplicationFactory();
+        var client = factory.CreateClient();
+        var url = Url(Today);
+        (await client.PutAsJsonAsync(url + "/feeling", 1)).EnsureSuccessStatusCode();
+        (await client.PutAsJsonAsync(url, new { restingHr = 52 })).EnsureSuccessStatusCode();
+        (await client.PutAsJsonAsync(url + "/feeling", 10)).EnsureSuccessStatusCode();
+        (await client.PutAsJsonAsync(url + "/feeling", 11)).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        (await client.PutAsJsonAsync(url + "/feeling", 0)).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var rows = await client.GetFromJsonAsync<WellnessEntryResponse[]>($"/api/v1/wellness?from={Today:yyyy-MM-dd}&to={Today:yyyy-MM-dd}");
+        var row = rows.Should().ContainSingle().Subject;
+        row.FeelingScore.Should().Be(10);
+        row.RestingHr.Should().Be(52);
+    }
+
+    [Fact]
     public async Task Put_CreatesTheDayAndReturnsOkWithTheStoredValues()
     {
         await using var factory = new BrykWebApplicationFactory();

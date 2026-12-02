@@ -22,6 +22,10 @@ public static class StakeholderDemo
 
         const string whoop = "/api/v1/connections/whoop";
         var enableWhoop = app.Configuration.GetValue<bool>("StakeholderDemo:EnableWhoop");
+        const string concept2 = "/api/v1/connections/concept2";
+        var enableConcept2 = app.Configuration.GetValue<bool>("StakeholderDemo:EnableConcept2");
+        var concept2Origin = Uri.TryCreate(app.Configuration["Concept2:RedirectUri"], UriKind.Absolute, out var callback)
+            && callback.Scheme == Uri.UriSchemeHttps ? callback.GetLeftPart(UriPartial.Authority) : null;
         var whoopOrigin = Uri.TryCreate(app.Configuration["Whoop:RedirectUri"], UriKind.Absolute, out var redirect)
             && redirect.Scheme == Uri.UriSchemeHttps ? redirect.GetLeftPart(UriPartial.Authority) : null;
 
@@ -46,7 +50,15 @@ public static class StakeholderDemo
             var sameOrigin = whoopOrigin != null && string.Equals(request.Headers.Origin.ToString(), whoopOrigin,
                 StringComparison.OrdinalIgnoreCase);
             var garminDisconnect = HttpMethods.IsDelete(request.Method) && path.Equals("/api/v1/connections/garmin");
-            if (read ? oauth && !enableWhoop : !(sameOrigin && (garminDisconnect || (enableWhoop && whoopWrite))))
+            var concept2OAuth = path.Equals(concept2 + "/authorize") || path.Equals(concept2 + "/callback");
+            var concept2Write = (HttpMethods.IsPost(request.Method) && path.Equals(concept2 + "/sync"))
+                || (HttpMethods.IsDelete(request.Method) && path.Equals(concept2))
+                || (HttpMethods.IsPut(request.Method) && path.StartsWithSegments(concept2 + "/sessions")
+                    && path.Value!.EndsWith("/machine", StringComparison.Ordinal));
+            var allowConcept2Write = enableConcept2 && concept2Write && concept2Origin != null &&
+                string.Equals(request.Headers.Origin.ToString(), concept2Origin, StringComparison.OrdinalIgnoreCase);
+            var allowExistingWrite = sameOrigin && (garminDisconnect || (enableWhoop && whoopWrite));
+            if (read ? (oauth && !enableWhoop) || (concept2OAuth && !enableConcept2) : !(allowConcept2Write || allowExistingWrite))
             {
                 ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return;

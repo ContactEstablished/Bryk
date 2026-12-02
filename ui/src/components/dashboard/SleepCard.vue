@@ -46,6 +46,7 @@ const nights = computed(() => sleep.value?.daysWithData ?? 0)
       <p v-else-if="store.summary" class="text-xs text-muted-foreground">
         Log sleep to see your 7-day average
       </p>
+      <RouterLink to="/sleep" class="text-sm font-medium text-primary-hi hover:underline">View sleep stages →</RouterLink>
     </template>
   </MetricTile>
 </template>

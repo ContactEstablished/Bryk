@@ -17,7 +17,7 @@ import {
   updateWorkout as updateWorkoutApi,
   deleteWorkout as deleteWorkoutApi,
 } from '@/services/training'
-import type { PlannedSport, UpdateWorkoutRequest } from '@/types/training'
+import type { CompletedSport, UpdateWorkoutRequest } from '@/types/training'
 import type {
   ThisWeekResponse,
   TrainingPlanRequest,
@@ -177,7 +177,7 @@ export const useTrainingStore = defineStore('training', () => {
   const WORKOUTS_PAGE_SIZE = 20
 
   interface WorkoutFilter {
-    sport: PlannedSport | null
+    sport: CompletedSport | null
     from: string | null
     to: string | null
   }

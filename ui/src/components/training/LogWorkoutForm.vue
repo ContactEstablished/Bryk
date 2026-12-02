@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useFieldArray, useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import {
+  Activity,
   Bike,
   CheckCircle2,
   Dumbbell,
@@ -22,7 +23,7 @@ import { logWorkoutSchema, type LogWorkoutFormValues } from '@/schemas/workouts'
 import type {
   LogWorkoutRequest,
   PlannedWorkoutResponse,
-  PlannedSport,
+  CompletedSport,
   WorkoutResponse,
 } from '@/types/training'
 
@@ -32,7 +33,7 @@ const props = defineProps<{
   plannedWorkout?: PlannedWorkoutResponse | null
   workout?: WorkoutResponse | null
 }>()
-const emit = defineEmits<{ logged: []; saved: []; close: [] }>()
+const emit = defineEmits<{ logged: []; saved: [workout: WorkoutResponse]; close: [] }>()
 
 const isEdit = computed(() => props.workout != null)
 
@@ -46,15 +47,20 @@ function utcTodayIso(): string {
   return `${yyyy}-${mm}-${dd}`
 }
 
-const sport = ref<PlannedSport>(props.workout?.sport ?? props.plannedWorkout?.sport ?? 'Run')
+const sport = ref<CompletedSport>(props.workout?.sport ?? props.plannedWorkout?.sport ?? 'Run')
 const isPlanned = computed(() => props.plannedWorkout != null)
 
-const sportOptions: { value: PlannedSport; label: string; icon: LucideIcon }[] = [
+const sportOptions: { value: CompletedSport; label: string; icon: LucideIcon }[] = [
   { value: 'Swim', label: 'Swim', icon: Waves },
   { value: 'Bike', label: 'Bike', icon: Bike },
   { value: 'Run', label: 'Run', icon: Footprints },
   { value: 'Triathlon', label: 'Triathlon', icon: Medal },
   { value: 'Strength', label: 'Strength', icon: Dumbbell },
+  { value: 'Rowing', label: 'Rowing', icon: Waves },
+  { value: 'SkiErg', label: 'SkiErg', icon: Footprints },
+  { value: 'Yoga', label: 'Yoga', icon: Activity },
+  { value: 'Pilates', label: 'Pilates', icon: Activity },
+  { value: 'Walking', label: 'Walking', icon: Footprints },
 ]
 
 // Flatten the planned steps (for seeding + the planned-vs-actual labels).
@@ -153,9 +159,9 @@ const onSubmit = form.handleSubmit(async (values) => {
 
   try {
     if (props.workout) {
-      await store.updateWorkout(props.workout.id, req)
+      const updated = await store.updateWorkout(props.workout.id, req)
       justLogged.value = true
-      emit('saved')
+      emit('saved', updated)
     } else {
       await store.logWorkout(req)
       justLogged.value = true

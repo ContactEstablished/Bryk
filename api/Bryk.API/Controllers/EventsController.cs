@@ -8,8 +8,13 @@ namespace Bryk.API.Controllers;
 [ApiController]
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")]
-public class EventsController(IEventService eventService) : ControllerBase
+public class EventsController(IEventService eventService, IRaceReadinessService readinessService) : ControllerBase
 {
+    /// <summary>Race-distance readiness: longest recent session per discipline against the race's long-session target.</summary>
+    [HttpGet("{id:guid}/readiness")]
+    public async Task<IActionResult> GetReadinessAsync(Guid id, CancellationToken cancellationToken)
+        => Ok(await readinessService.GetAsync(id, cancellationToken));
+
     /// <summary>
     /// Returns the current athlete's events ordered by
     /// <see cref="Bryk.Domain.Entities.Event.EventDate"/> ascending, each carrying its <c>Notes</c> and

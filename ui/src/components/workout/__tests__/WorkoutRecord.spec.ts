@@ -1,9 +1,20 @@
 import { describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import WorkoutDetailView from '@/views/WorkoutDetailView.vue'
+import WorkoutRecord from '@/components/workout/WorkoutRecord.vue'
+import { getWorkout, getStructure } from '@/services/training'
+import { getWorkoutSource } from '@/services/activityFiles'
+vi.mock('@/services/training', async original => ({
+  ...await original<typeof import('@/services/training')>(), getWorkout: vi.fn(), getStructure: vi.fn(),
+}))
+vi.mock('@/services/activityFiles', async original => ({
+  ...await original<typeof import('@/services/activityFiles')>(), getWorkoutSource: vi.fn(),
+}))
 import { useTrainingStore } from '@/stores/training'
+import { getWorkoutStreams } from '@/services/streams'
+
+vi.mock('@/services/streams', () => ({ getWorkoutStreams: vi.fn() }))
 
 const stubView = { template: '<div />' }
 const routes = [
@@ -15,7 +26,7 @@ const workout = {
   id: 'w1',
   plannedWorkoutId: 'pw1',
   trainingPlanId: 'tp1',
-  sport: 'Bike',
+  sport: 'Bike' as const,
   completedDate: '2026-06-10',
   actualDurationSeconds: 3600,
   actualDistanceMeters: 30000,
@@ -45,7 +56,7 @@ const workout = {
 const structure = {
   id: 'pw1',
   trainingPlanId: 'tp1',
-  sport: 'Bike',
+  sport: 'Bike' as const,
   scheduledDate: '2026-06-10',
   title: 'Threshold',
   description: null,
@@ -81,11 +92,15 @@ const structure = {
   ],
 }
 
-async function mountView(activityFiles: Record<string, unknown> = { source: null }) {
+async function mountView(activityFiles: { source: Awaited<ReturnType<typeof getWorkoutSource>> } = { source: null }) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/workouts/w1')
   await router.isReady()
-  const wrapper = mount(WorkoutDetailView, {
+  vi.mocked(getWorkout).mockResolvedValue(workout)
+  vi.mocked(getStructure).mockResolvedValue(structure as Awaited<ReturnType<typeof getStructure>>)
+  vi.mocked(getWorkoutSource).mockResolvedValue(activityFiles.source)
+  const wrapper = mount(WorkoutRecord, {
+    props: { workoutId: workout.id },
     global: {
       plugins: [
         router,
@@ -101,10 +116,36 @@ async function mountView(activityFiles: Record<string, unknown> = { source: null
     },
     attachTo: document.body,
   })
+  await flushPromises()
   return { wrapper, store: useTrainingStore(), router }
 }
 
-describe('WorkoutDetailView', () => {
+describe('WorkoutRecord', () => {
+  it('keeps saved HR totals and excludes all visuals and metrics from simulated samples', async () => {
+    vi.mocked(getWorkoutStreams).mockResolvedValueOnce({
+      workoutId: workout.id, sport: workout.sport, isSimulated: true,
+      route: { name: 'Demo route', points: [[40, -73], [41, -73]] },
+      samples: {
+        intervalSeconds: 60, time: [0, 60], distance: [0, 100], heartRate: [160, 190],
+        power: null, speed: null, altitude: null, cadence: null, position: null,
+      },
+      summary: {
+        maxHr: 190, avgPower: null, normalizedPower: null, maxPower: null, avgSpeed: null,
+        maxSpeed: null, avgCadence: null, elevationGain: 200, calories: 500,
+      },
+      zones: [], peaks: [], splits: null,
+    })
+    const { wrapper } = await mountView()
+    await flushPromises()
+    expect(wrapper.find('[data-testid="workout-map"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="effort-profile"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Elevation gain')
+    expect(wrapper.text()).not.toContain('Calories')
+    expect(wrapper.text()).toMatch(/Avg HR\s*150/)
+    expect(wrapper.text()).toMatch(/Max HR\s*175/)
+    wrapper.unmount()
+  })
+
   it('renders the metric strip, planned-vs-actual (incl. AvgPower) and notes', async () => {
     const { wrapper } = await mountView()
 

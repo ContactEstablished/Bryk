@@ -106,17 +106,22 @@ public class TcxActivityParser : IActivityFileParser
 
     // §Sport fallback chain (ParsedActivity.cs rule 1): recognised file metadata → Bike if any sample
     // carries power → Run. "Other"/absent both fall through to the same default arm.
-    private static Sport ResolveSport(string? sportAttribute, IEnumerable<int?> powers) => sportAttribute switch
+    private static Sport ResolveSport(string? sportAttribute, IEnumerable<int?> powers) => sportAttribute?.Trim().ToLowerInvariant() switch
     {
-        "Running" => Sport.Run,
-        "Biking" => Sport.Bike,
-        "Swimming" => Sport.Swim,
+        "running" => Sport.Run,
+        "biking" => Sport.Bike,
+        "swimming" => Sport.Swim,
+        "walking" or "walk" => Sport.Walking,
+        "strength training" or "strength" => Sport.Strength,
+        "yoga" => Sport.Yoga,
+        "pilates" => Sport.Pilates,
+        "rowing" => Sport.Rowing,
         _ => powers.Any(p => p is not null) ? Sport.Bike : Sport.Run
     };
 
     private static int? SamplePace(Sport sport, List<(DateTime Time, int? Hr, int? Power, int? CumulativeDistance)> raw, int i)
     {
-        if (i == 0 || (sport != Sport.Run && sport != Sport.Swim))
+        if (i == 0 || sport is not (Sport.Run or Sport.Walking or Sport.Swim))
         {
             return null;
         }
@@ -127,20 +132,20 @@ public class TcxActivityParser : IActivityFileParser
         }
 
         var deltaSeconds = (raw[i].Time - raw[i - 1].Time).TotalSeconds;
-        var unit = sport == Sport.Run ? 1000m : 100m;
+        var unit = sport == Sport.Swim ? 100m : 1000m;
         return (int)Math.Round((decimal)deltaSeconds / ((distance - previous) / unit));
     }
 
-    // Rule 4: DurationSeconds / (DistanceMeters / unit), Run/Swim only, both > 0.
+    // Rule 4: DurationSeconds / (DistanceMeters / unit), both > 0.
     private static int? ResolvePace(Sport sport, int? durationSeconds, int? distanceMeters)
     {
-        if ((sport != Sport.Run && sport != Sport.Swim) || durationSeconds is not { } dur || dur <= 0
+        if (sport is not (Sport.Run or Sport.Walking or Sport.Swim) || durationSeconds is not { } dur || dur <= 0
             || distanceMeters is not { } dist || dist <= 0)
         {
             return null;
         }
 
-        var unit = sport == Sport.Run ? 1000m : 100m;
+        var unit = sport == Sport.Swim ? 100m : 1000m;
         return (int)Math.Round((decimal)dur / (dist / unit));
     }
 

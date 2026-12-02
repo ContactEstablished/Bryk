@@ -85,12 +85,25 @@ export interface CoachProposal {
   evidence: string[]
 }
 
+export type CoachRecoveryCall = 'push' | 'steady' | 'ease off' | 'rest'
+
+export interface CoachAnalysis {
+  overview: string
+  strengths: string[]
+  workOn: string[]
+  recoveryCall: CoachRecoveryCall | null
+  recovery: string
+  raceOutlook: string | null
+}
+
 export interface CoachReview {
   id: string
   generatedAtUtc: string
   model: string
   headline: string
   summary: string
+  /** Null on reviews written before the analysis existed. */
+  analysis?: CoachAnalysis | null
   evidence: CoachEvidence
   planWeek: CoachPlanWeek
   proposals: CoachProposal[]
